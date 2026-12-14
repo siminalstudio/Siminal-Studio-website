@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siminal Studio – Tilasuunnittelu ja visualisointi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141e35;--umber:#6a6f78;--taupe:#8c3a44;--mist:#d9d9d6;--olive:#5f6f80;--bg:#ecebe8;--fg:#141e35;--mute:#555b66;--line:#c6c7c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{position:relative;font-family:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;font-weight:300;font-size:1.0625rem;line-height:1.65;background:var(--bg);color:var(--fg)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--taupe);outline-offset:3px}
+header{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.4rem clamp(1.25rem,4vw,3.5rem)}
+body[data-view="home"] header,body[data-view="contact"] header{color:#eeeae4}
+.mark{font-weight:300;font-size:1.35rem;letter-spacing:.02em;text-decoration:none}
+nav{display:flex;gap:clamp(1rem,2.5vw,2.25rem)}
+nav a{text-decoration:none;font-size:.95rem;padding:.2rem 0;border-bottom:1px solid transparent}
+nav a[aria-current="page"]{border-bottom-color:currentColor}nav{margin-left:auto}.cbrief h3{font-size:1.4rem;font-weight:300;margin-bottom:1rem}.cbrief .nl li{color:#d7d1c8;border-color:#4a443d}.cbrief .btn{background:#ecebe8;color:#141e35}#cstatus.ok{border:1px solid currentColor;border-left-width:4px;padding:1rem 1.25rem;margin-top:1.25rem;font-size:1.05rem;max-width:34rem}#cstatus.ok:before{content:"\2713  ";font-weight:600}.btn:disabled{opacity:.6;cursor:wait}.step.solo p+p{margin-top:1rem}.lang{display:flex;gap:.7rem;margin-left:clamp(1.25rem,2.5vw,2.25rem)}.lang a{text-decoration:none;font-size:.8rem;letter-spacing:.06em;padding:.25rem 0;border-bottom:1px solid transparent}.lang a[aria-current="true"]{border-bottom-color:currentColor}@media (max-width:760px){.mark{order:1}.lang{order:2;margin-left:auto}nav{order:3;flex-basis:100%;margin-left:0;justify-content:space-between}}@media (max-width:360px){nav{flex-wrap:wrap;row-gap:.2rem;column-gap:.85rem;justify-content:flex-start}nav a{font-size:.85rem}}
+.view{display:none}
+.view.on{display:block}
+.wrap{padding:0 clamp(1.25rem,4vw,3.5rem)}
+h1,h2,h3{font-weight:200;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.5vw,3.4rem);margin-bottom:1.25rem}
+h3{font-size:1.5rem;font-weight:300}
+p{max-width:62ch}
+.pad{padding-top:7.5rem;padding-bottom:4.5rem}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;padding:8rem clamp(1.25rem,4vw,3.5rem) 4.5rem;color:#eeeae4;background:linear-gradient(180deg,rgba(14,12,10,.6),transparent 24%),linear-gradient(90deg,rgba(14,12,10,.7),rgba(14,12,10,.05) 62%),linear-gradient(0deg,rgba(14,12,10,.75),transparent 50%),var(--house) 62% 50%/cover #16140f}
+.hero h1{font-size:clamp(2.6rem,7.2vw,6.2rem);text-transform:uppercase;max-width:12ch;margin-bottom:1.5rem}
+.hero p{font-size:1.2rem;max-width:34ch;color:#d4cec5}
+.method{padding-top:5rem;padding-bottom:5rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:3rem}
+.method ol{list-style:none;padding:0;display:grid;gap:0}
+.method li{display:grid;grid-template-columns:2rem 1fr;gap:.5rem 1rem;border-top:1px solid var(--line);padding:1.1rem 0}
+.method li b{font-weight:300;color:var(--mute)}
+.method li span{display:block;color:var(--mute);font-size:.98rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:2.25rem 1.75rem}
+.ph{aspect-ratio:4/3;width:100%;display:flex;align-items:flex-end;padding:.9rem;font-size:.85rem;color:rgba(255,255,255,.7);background:linear-gradient(135deg,var(--a),var(--b))}
+.card h3{margin:.9rem 0 .15rem}
+.meta{color:var(--mute);font-size:.92rem}
+details{margin-top:.7rem;border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:.6rem 0;font-size:.95rem;color:var(--mute)}
+details dl{padding-bottom:.6rem;font-size:.95rem}
+details dt{margin-top:.5rem}
+details dd{color:var(--mute)}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-bottom:2.25rem}
+.filters div{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem}
+.filters button{font:inherit;font-size:.95rem;background:none;border:0;border-bottom:1px solid transparent;color:var(--mute);padding:.2rem 0;cursor:pointer}
+.filters button[aria-pressed="true"]{color:var(--fg);border-bottom-color:currentColor}
+.band{background:var(--olive);color:#f1eee8;padding:5rem clamp(1.25rem,4vw,3.5rem);display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.band h2{margin-bottom:.5rem}
+.btn{display:inline-block;background:var(--taupe);color:#f6f3ee;padding:1.1rem 2rem;border-radius:6px;text-decoration:none;font-weight:400;font-size:.98rem}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1rem 3rem;border-top:1px solid var(--line);padding:2rem 0}
+.svc ul{padding-left:1.1rem;color:var(--mute);margin-top:.6rem}
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:3.5rem;align-items:start}
+.about p+p{margin-top:1rem}
+.about .ph{aspect-ratio:4/5}
+.contact{min-height:100vh;background:linear-gradient(160deg,#23201c,#121110);color:#eeeae4;padding:9rem clamp(1.25rem,4vw,3.5rem) 4rem}
+.contact h2{font-size:clamp(2.4rem,6vw,4.8rem)}
+.contact a.mail{font-size:clamp(1.3rem,3vw,2rem);font-weight:200;text-underline-offset:.3em}
+footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:2.5rem clamp(1.25rem,4vw,3.5rem);border-top:1px solid var(--line);font-size:.92rem;color:var(--mute)}
+@media (max-width:760px){.method,.svc,.about{grid-template-columns:1fr}.hero{min-height:85vh}}
+:root{--house:url("/img/86ddb94391.jpg")}.img-house{background:var(--house) center/cover}.portrait{aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:radial-gradient(70% 60% at 50% 30%,#cfc5b8,#9a8d7f)}.portrait img{height:92%;width:auto;max-width:100%}
+:root{--forest:url("/img/80da34e793.jpg");--r1:url("/img/0719dc80a1.jpg");--r3:url("/img/c8634b1f7d.jpg");--r8:url("/img/cd215daa02.jpg");--r9:url("/img/3dfbe9bfef.jpg");--r11:url("/img/1abf112542.jpg");--r13:url("/img/169667707c.jpg");}.img-forest{background:var(--forest) center/cover}.phero{min-height:90vh;display:flex;flex-direction:column;justify-content:flex-end;padding:8rem clamp(1.25rem,4vw,3.5rem) 4rem;color:#eeeae4;background:linear-gradient(180deg,rgba(14,12,10,.6),transparent 25%),linear-gradient(0deg,rgba(14,12,10,.8),transparent 55%),var(--forest) center/cover #16140f}.phero h1{font-size:clamp(2.6rem,7vw,5.5rem);margin-bottom:1rem}.phero p{max-width:46ch;font-size:1.15rem;color:#d4cec5}.facts{display:grid;grid-template-columns:6rem 1fr;gap:.6rem 1.5rem;font-size:.98rem;align-content:start}.facts dt{color:var(--mute)}.proj{padding-top:4.5rem;padding-bottom:4rem}.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:3rem;margin-bottom:4.5rem}.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.5rem 3rem;border-top:1px solid var(--line);padding:2.5rem 0;align-items:start}.step.solo{grid-template-columns:1fr}.step h3{margin-bottom:.6rem}.step figure img{width:100%;height:auto;display:block;background:#fff}.step figure.tall img{max-width:26rem}figcaption{font-size:.88rem;color:var(--mute);margin-top:.5rem}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr));gap:1rem}.gal div{aspect-ratio:16/10;background-size:cover;background-position:center}body[data-view="forest-house"] header{color:#eeeae4}@media (max-width:760px){.two,.step{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}.gi{display:block;width:100%;border:0;padding:0;aspect-ratio:3/2;background-size:cover;background-position:center;cursor:zoom-in}.gi.wide{grid-column:1/-1;aspect-ratio:21/9}.step.solo p{max-width:70ch}.req{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:0 2rem;margin-top:1.75rem}.req dt,.req dd{border-top:1px solid var(--line);padding:1rem 0}.req dt{font-weight:400}.req dd{color:var(--mute);max-width:68ch}.step figure.tall img{max-width:22rem}#lb{position:fixed;inset:0;z-index:50;background:rgba(10,9,8,.95)}#lb[hidden]{display:none}#lbimg{position:absolute;inset:4rem;background-size:contain;background-repeat:no-repeat;background-position:center}.lbb{position:absolute;background:none;border:0;color:#eeeae4;font-size:2.6rem;line-height:1;padding:1rem;cursor:pointer;z-index:2}.lbx{top:max(.5rem,env(safe-area-inset-top,0px));right:.75rem}.lbp{left:.5rem;top:50%;transform:translateY(-50%)}.lbn{right:.5rem;top:50%;transform:translateY(-50%)}#lbc{position:absolute;bottom:max(1rem,env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-size:.9rem;color:#b9b2a8}.portrait{background:none}.portrait img{height:100%;width:100%;object-fit:cover}@media (max-width:760px){.gal{grid-template-columns:repeat(2,1fr)}.gi.wide{aspect-ratio:3/2}.req{grid-template-columns:1fr}.req dt{border-bottom:0;padding-bottom:0}.req dd{border-top:0;padding-top:.3rem}#lbimg{inset:3.5rem .25rem}}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4rem;align-items:start}.contact p{max-width:46ch}#cform label{display:block;font-size:.95rem;color:#b9b2a8;margin:1.4rem 0 .35rem}#cform input[type=text],#cform input[type=email],#cform textarea{width:100%;font:inherit;color:#eeeae4;background:rgba(255,255,255,.06);border:0;border-bottom:1px solid #7a7066;border-radius:0;padding:.8rem .9rem}#cform textarea{resize:vertical;min-height:9rem}#cform .hp{position:absolute;left:-9999px}.frow{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1.4rem}#cform label.clip{display:inline-flex;align-items:center;gap:.5rem;margin:0;color:#eeeae4;cursor:pointer;padding:.5rem 0;border-bottom:1px solid transparent}#cform label.clip:hover{border-bottom-color:currentColor}#cform .btn{border:0;font:inherit;font-weight:400;cursor:pointer}.flist{list-style:none;padding:0;margin:1rem 0 .6rem;font-size:.92rem;color:#d4cec5}.flist li{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px solid #3a3733}.flist button{background:none;border:0;color:#b9b2a8;font:inherit;cursor:pointer;text-decoration:underline}#cstatus{margin-top:1rem;min-height:1.5rem}#cstatus a{color:inherit}@media (max-width:860px){.cgrid{grid-template-columns:1fr;gap:3rem}}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#v-about h2{font-size:clamp(1.7rem,3.4vw,2.8rem);margin-bottom:1.25rem}
+#v-about h3{font-weight:300}
+.ab-hero{padding-top:clamp(8rem,16vw,12rem);padding-bottom:clamp(4rem,8vw,7rem)}
+.ab-hero h1{font-size:clamp(2rem,4.8vw,4.3rem);line-height:1.08;letter-spacing:-.02em;max-width:22ch}
+.ab-hero h1 span{display:block}
+.ab-hero h1 .l2{margin-top:.25em;margin-left:clamp(0rem,9vw,8rem)}
+.ab-hero .intro{margin:clamp(2.5rem,5vw,4rem) 0 0 auto;max-width:34rem;font-size:1.18rem;line-height:1.7}
+.ab-beyond{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding-top:3rem;padding-bottom:clamp(5rem,9vw,8rem)}
+.ab-txt .lead{font-size:1.3rem;line-height:1.55;margin-bottom:1.25rem}
+.ab-incl{background:var(--olive);color:#f4f1ea;padding:clamp(4rem,8vw,7rem) clamp(1.25rem,4vw,3.5rem)}
+.ab-incl-in{max-width:76rem;margin:0 auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(2rem,6vw,5rem);align-items:stretch}
+.ab-incl h2{font-size:clamp(1.9rem,4vw,3.3rem);max-width:18ch;margin-bottom:2rem}
+.ab-incl p+p{margin-top:1rem}
+.ab-incl p.welcome{font-size:1.3rem;line-height:1.55;margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(244,241,234,.45)}
+.ab-where{padding-top:clamp(5rem,9vw,8rem);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(2rem,6vw,5rem)}
+.ab-head p{color:var(--mute)}
+.ab-list>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem 2rem;border-top:1px solid var(--line);padding:1.5rem 0}
+.ab-list>div:last-child{border-bottom:1px solid var(--line)}
+.ab-list dt{font-size:clamp(1.4rem,2.4vw,2rem);font-weight:200;line-height:1.15}
+.ab-list dd{color:var(--mute);max-width:44ch}
+.ab-how{padding-top:clamp(5rem,9vw,8rem)}
+.ab-how h2{margin-bottom:2.5rem}
+.ab-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.5rem 2rem}
+.ab-steps li{border-top:1px solid var(--fg);padding-top:1rem}
+.ab-steps .n{display:block;color:var(--mute);font-size:.95rem;margin-bottom:2.5rem}
+.ab-steps h3{font-size:1.7rem;margin-bottom:.75rem}
+.ab-steps p{font-size:.98rem;color:var(--mute)}
+.ab-me{padding-top:clamp(5rem,9vw,8rem);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.ab-me .role{color:var(--mute);margin-bottom:1.5rem}
+.ab-me p+p{margin-top:1rem}
+.ab-me .portrait{aspect-ratio:4/5;display:block}
+.ab-cv{padding-top:clamp(4rem,7vw,6rem);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem;font-size:.95rem}
+.ab-cv h3{font-size:1.05rem;font-weight:400;margin-bottom:1rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+.ab-cv p{margin-bottom:1rem;color:var(--mute)}
+.ab-cv b{font-weight:400;color:var(--fg)}
+.ab-cv p span{display:block;margin-top:.25rem}
+.ab-cv ul{list-style:none;padding:0;color:var(--mute)}
+.ab-cv li{margin-bottom:.4rem}
+.ab-close{background:var(--olive);color:#f4f1ea;margin-top:clamp(5rem,9vw,8rem);padding:clamp(4.5rem,9vw,8rem) 0}
+.ab-close p{font-size:clamp(1.7rem,3.8vw,3.2rem);font-weight:200;line-height:1.2;max-width:24ch;margin-bottom:2.5rem}
+@media (max-width:980px){.ab-steps{grid-template-columns:1fr 1fr}.ab-cv{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.ab-beyond,.ab-where,.ab-prin,.ab-me,.ab-incl-in{grid-template-columns:1fr}.ab-fig{aspect-ratio:4/3}.ab-door{min-height:16rem}.ab-me .portrait{max-width:22rem}.ab-hero .intro{margin-left:0}.ab-hero h1 .l2{margin-left:0}}
+@media (max-width:640px){.ab-steps,.ab-cv,.ab-pgrid,.ab-list>div{grid-template-columns:1fr}.ab-pgrid>div:nth-child(even){transform:none}.ab-success .s1,.ab-success .s2{margin-left:0}}
+.ab-areas{padding-top:clamp(5rem,9vw,8rem)}.ab-areas .ab-list dd{max-width:40ch}.ab-me.r{grid-template-columns:minmax(0,1fr) minmax(9rem,16rem);gap:clamp(1.5rem,5vw,5rem);align-items:center}.ab-me.r .portrait{max-width:16rem;justify-self:end;width:100%}@media (max-width:560px){.ab-me.r{grid-template-columns:minmax(0,1fr) 7.5rem;gap:1rem}.ab-me.r .portrait{max-width:7.5rem}}
+.ab-beyond{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:start}.ab-beyond h2{margin-bottom:0}.ab-incl-in{grid-template-columns:1fr}.ab-incl-in>div>p{max-width:40rem;margin-left:clamp(0rem,14vw,12rem)}@media (max-width:860px){.ab-beyond{grid-template-columns:1fr}.ab-beyond h2{margin-bottom:1rem}.ab-incl-in>div>p{margin-left:0}}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:760px){.grid3{grid-template-columns:1fr}}
+:root{--s1:url("/img/95d0d6db91.jpg");--s2:url("/img/1f618ed149.jpg");--s3:url("/img/ce21b24910.jpg");--s4:url("/img/0c642f51ea.jpg");--s5:url("/img/2c1b48e753.jpg");--s6:url("/img/df69c43b99.jpg");--s7:url("/img/a40e195668.jpg");--s8:url("/img/4453c8ece3.jpg");--s9:url("/img/d7a8bece40.jpg");--s10:url("/img/4921bf823a.jpg");--s11:url("/img/d7764fac7e.jpg");--s12:url("/img/08d418d8f9.jpg")}.img-seaside{background:var(--s1) center/cover}.phero.sea{background:linear-gradient(180deg,rgba(14,12,10,.6),transparent 25%),linear-gradient(0deg,rgba(14,12,10,.8),transparent 55%),var(--s1) center/cover #16140f}body[data-view="seaside-flat"] header{color:#eeeae4}
+.btn-line{display:inline-block;text-align:center;text-transform:uppercase;letter-spacing:.05em;font-size:.92rem;font-weight:400;text-decoration:none;color:var(--fg);padding:1.1rem 2.4rem 1rem;border-bottom:2px solid currentColor}.btn-line::after{content:"\2192";display:inline-block;margin-left:.5rem;transition:transform .2s}.btn-line:hover::after{transform:translateX(4px)}@media (prefers-reduced-motion:reduce){.btn-line::after{transition:none}}
+:root{color-scheme:light}.sec{padding:clamp(4rem,8vw,6.5rem) 0}.sec .method{padding-top:0;padding-bottom:0}.s-projects{background:#e4e5e3}.s-services{background:#5f6f80;color:#f6f3ee;--fg:#f6f3ee;--mute:#f2efe9;--line:rgba(246,243,238,.4);padding:clamp(3rem,6vw,4.75rem) 0}.s-about{background:#dfe0de}
+.hero{position:relative;isolation:isolate;background:#16140f}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--house) 62% 50%/cover;filter:url(#lift) contrast(1.1) saturate(1.22)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,12,10,.38),transparent 18%),radial-gradient(ellipse 60% 40% at 50% 48%,rgba(14,12,10,.24),rgba(14,12,10,.07) 65%,transparent 100%)}
+.hero p{color:#f6f3ee}
+.svc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.svc-head h2{margin:0}
+.svc4{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
+.svc4 li{border-top:1px solid var(--line);padding-top:1rem}
+.svc4 b{display:block;font-weight:300;margin-bottom:1.25rem}
+.svc4 h3{font-size:1.35rem;margin-bottom:.5rem}
+.svc4 p{font-size:.98rem;color:var(--mute)}
+@media (max-width:980px){.svc4{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.svc4{grid-template-columns:1fr;gap:1.5rem}}
+.hero{min-height:100vh;min-height:100svh;justify-content:center;align-items:center;text-align:center;padding:6rem clamp(1.25rem,4vw,3.5rem)}
+.hero h1{font-size:max(min(5.04rem,6.16vw),min(9.4vw,2.65rem));margin-bottom:1.1rem;max-width:none;white-space:nowrap;text-shadow:0 2px 28px rgba(0,0,0,.35)}
+.hero h1 span{display:block}
+.hero p{font-size:1.2rem;max-width:34ch;text-shadow:0 1px 16px rgba(0,0,0,.4)}
+@media (max-width:480px){nav{gap:.85rem}nav a{font-size:.88rem}}
+.hero{overflow:hidden}.hero::before{top:-11.5%;background-position:46% 50%}
+@media (max-aspect-ratio:1/1){.hero::before{top:-31%}}
+:root{--p-chairs:url("/img/002e203e37.jpg");--p-teal:url("/img/b2d04edfb0.jpg");--p-stairs:url("/img/c5b0fcf716.jpg");--p-arch:url("/img/ce28f363d9.jpg")}
+.s-about .method{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(2rem,6vw,5rem);align-items:center}
+.about-img{aspect-ratio:4/5;max-width:22rem;width:100%;background:var(--p-chairs) 50% 40%/cover}
+.about-txt h2{margin-bottom:1.5rem}
+.band-img{background:linear-gradient(rgba(24,36,48,.62),rgba(24,36,48,.62)),var(--p-teal) 50% 55%/cover}
+.svc-strip{height:clamp(11rem,26vw,19rem);margin:0 0 3rem;background:var(--p-stairs) 50% 62%/cover}
+.ab-name{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(2rem,6vw,5rem);align-items:center;padding-top:clamp(5rem,9vw,8rem)}
+.ab-name .pic{aspect-ratio:4/5;max-width:22rem;width:100%;background:var(--p-arch) 50% 50%/cover}
+.ab-name h2{margin-bottom:1.5rem}.ab-name p+p{margin-top:1rem}
+.credits{padding:0 clamp(1.25rem,4vw,3.5rem) 2rem;font-size:.8rem;color:var(--mute);max-width:none}
+@media (max-width:860px){.s-about .method,.ab-name{grid-template-columns:1fr}.about-img,.ab-name .pic{max-width:18rem;aspect-ratio:4/3}}
+body[data-view="services"] header{color:#f6f3ee}
+.s-hero{min-height:clamp(24rem,62vh,36rem);display:flex;align-items:flex-end;padding:8rem 0 clamp(2.5rem,5vw,4rem);color:#f6f3ee;background:linear-gradient(180deg,rgba(18,26,38,.55),rgba(18,26,38,.5) 45%,rgba(18,26,38,.62)),var(--p-stairs) 50% 58%/cover;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.s-hero h1{font-weight:300;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.05;margin-bottom:1rem}
+.s-hero p{font-size:1.15rem;max-width:40ch}
+.svc-list{padding-top:clamp(3rem,6vw,5rem)}
+.hero::after{background:linear-gradient(180deg,rgba(14,12,10,.7),rgba(14,12,10,.38) 12%,transparent 30%),radial-gradient(ellipse 60% 40% at 50% 48%,rgba(14,12,10,.24),rgba(14,12,10,.07) 65%,transparent 100%)}
+.s-projects{padding:clamp(3rem,6vw,5rem) 0}.s-projects .wrap{padding:0 clamp(.75rem,1.6vw,1.5rem)}.s-projects h2{margin-bottom:1.5rem}.s-projects .grid3{gap:1.25rem .75rem}.s-projects .ph{aspect-ratio:1/1}
+.s-about{padding:0}.about-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch}
+.about-photo{position:relative;aspect-ratio:900/1205;background:linear-gradient(180deg,rgba(14,12,10,.62),rgba(14,12,10,0) 38%),var(--p-chairs) center/cover;color:#f6f3ee}
+.about-photo h2{position:absolute;top:0;left:0;right:0;padding:clamp(1.5rem,3.5vw,3rem) clamp(1.25rem,3vw,2.5rem);max-width:15ch;margin:0;text-shadow:0 1px 18px rgba(0,0,0,.4)}
+.about-split .about-txt{align-self:center;padding:clamp(2rem,5vw,5rem);max-width:38rem}
+@media (max-width:860px){.about-split{grid-template-columns:1fr}.about-photo{aspect-ratio:3/4;max-height:80vh}.about-split .about-txt{padding:2.5rem clamp(1.25rem,4vw,3.5rem)}}
+.s-about{padding:clamp(3.5rem,7vw,6rem) 0}
+.about-simple{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:clamp(2rem,7vw,7rem);align-items:center}
+.about-simple .about-txt{max-width:36rem}.about-simple h2{margin-bottom:1.5rem}
+.about-pic{aspect-ratio:900/1205;width:100%;background:var(--p-chairs) center/cover;filter:saturate(.8)}
+@media (max-width:760px){.about-simple{grid-template-columns:1fr}.about-pic{max-width:18rem}}
+.svc4{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1.5rem}
+@media (max-width:700px){.svc4{grid-template-columns:1fr 1fr!important}}
+@media (max-width:420px){.svc4{grid-template-columns:1fr!important}}
+.s-projects .wrap{padding:0 clamp(1.25rem,4vw,3.5rem)}.s-projects{background:#e9e9e6}.s-about{background:#dcdddb}
+:root{--p-lamp:url("/img/d7e954dbf3.jpg");--p-wall:url("/img/696cc48b58.png")}
+.s-projects,.s-about,.s-services,.band{background:var(--bg)}
+.s-services{color:var(--fg);--fg:#141e35;--mute:#555b66;--line:#c6c7c6}
+.s-services,.band{border-top:1px solid var(--line)}
+.band{color:var(--fg)}.band p{color:var(--mute)}
+.s-about{padding:0;background:#09150b}
+.about-lamp{display:grid;grid-template-columns:58% 42%;align-items:stretch}
+.al-photo{aspect-ratio:1600/1060;background:var(--p-lamp) center/cover}
+.al-wall{position:relative;display:flex;align-items:center;background:var(--p-wall) 0 0/100% 100%;color:#ecebe8;--fg:#ecebe8}
+
+.al-txt{position:relative;z-index:1;padding:clamp(1.5rem,4vw,4rem);max-width:30rem}
+.al-txt h2{margin-bottom:1.25rem;color:#ecebe8}.al-txt p{color:#ecebe8}
+@media (max-width:760px){.about-lamp{grid-template-columns:1fr}.al-wall{padding:1rem 0}.al-txt{padding:2rem clamp(1.25rem,4vw,3.5rem)}}
+.ab-incl,.ab-close{background:var(--bg);color:var(--fg)}.ab-incl{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.ab-close{border-top:1px solid var(--line)}
+.credits{font-size:.8rem}
+.s-about{position:relative}.s-about::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>");opacity:.14;mix-blend-mode:overlay}
+.btn{background:#141e35;color:#f6f3ee;padding:.75rem 1.5rem;font-size:.85rem;border-radius:5px;white-space:nowrap}
+#cform .btn{background:#ecebe8;color:#141e35}
+:root{--taupe:#6a6f78}
+.btn-line{font-size:.78rem;padding:.7rem 1.4rem .6rem;white-space:nowrap;border-bottom-width:1.5px}
+.about-lamp{background:var(--p-wall) 0 0/100% 100%}
+.al-wall{background:none}
+.al-photo{-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent 100%);mask-image:linear-gradient(90deg,#000 62%,transparent 100%)}
+.al-txt{margin-left:clamp(-10rem,-12vw,-1rem);padding-left:0;max-width:32rem;z-index:3}
+@media (max-width:760px){.al-photo{-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}.al-txt{margin-left:0;padding-left:clamp(1.25rem,4vw,3.5rem)}}
+#cform .btn{padding:.75rem 1.5rem;font-size:.85rem}
+.s-services{border-top:0}.s-projects{border-top:1px solid var(--line)}
+.s-projects .grid3{margin:0 calc(clamp(1.25rem,4vw,3.5rem) * -1 + .5rem);gap:1rem .5rem}.s-projects .card h3{font-size:1rem;font-weight:400;margin:.7rem 0 .1rem}.s-projects .meta{font-size:.82rem}@media (max-width:760px){.s-projects .grid3{margin:0}}
+:root{--ex1:url("/img/700777bfbb.jpg");--ex2:url("/img/987d835dae.jpg");--ex3:url("/img/29ad9dbbaa.jpg");--ex4:url("/img/c2ac90fd63.jpg")}
+.ex{aspect-ratio:1600/1131;width:100%;max-width:32rem;margin-top:1.5rem;background-size:cover;background-position:top center;border:1px solid var(--line)}.ex-cap{display:block;font-size:.85rem;color:var(--mute);margin-top:.5rem}
+.steps4{margin-bottom:1rem}.steps-lead{font-size:1.05rem;max-width:46ch;margin-bottom:1.5rem}
+.steps4 ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+.steps4 li{border-top:2px solid var(--fg);padding-top:.7rem;font-size:1rem}.steps4 li b{display:block;font-weight:300;color:var(--mute);font-size:.9rem;margin-bottom:.15rem}
+.sn{display:block;font-size:.9rem;font-weight:300;color:var(--mute);margin-bottom:.3rem}
+@media (max-width:640px){.steps4 ol{grid-template-columns:1fr 1fr}}
+</style>
+<style>:root{--mood:url(/img/e2bf40d991.jpg)}.moodb{grid-template-columns:1fr;margin-top:1.5rem;max-width:56rem}.moodb .gi{aspect-ratio:1180/846;border:1px solid var(--line)}</style>
+<style>:root{--d1:url(/img/529893c876.jpg);--d2:url(/img/bdfa666241.jpg);--d3:url(/img/09a084024d.jpg);--d4:url(/img/63a307dc63.jpg);--d5:url(/img/7d3fbae1ff.jpg);--d6:url(/img/2d2936b67d.jpg);--d7:url(/img/fdcd0834ba.jpg);--d8:url(/img/bbbd12bfe0.jpg);--d9:url(/img/de9b697622.jpg);--d10:url(/img/f384d26e04.jpg);--d11:url(/img/e1b37d3aad.jpg);--d12:url(/img/8544dc9c5c.jpg);--d13:url(/img/4ac3de564c.jpg);--d14:url(/img/8a85c46d6f.jpg);--d15:url(/img/4bdb8f63c4.jpg);--d16:url(/img/d7be5672ec.jpg);--d17:url(/img/9a1951974d.jpg);--d18:url(/img/702116da1a.jpg);}.docs .gi{aspect-ratio:1.41;background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#fff;border:1px solid var(--line)}.room{margin-top:3.5rem}.room h3{margin-bottom:.4rem}.nl{list-style:none;padding:0;margin:.6rem 0 1.5rem;max-width:72ch}.nl li{padding:.5rem 0;border-top:1px solid var(--line);color:var(--mute)}.nl li:last-child{border-bottom:1px solid var(--line)}img,.gi,#lbimg,.portrait{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}img{pointer-events:none}</style>
+<link rel="canonical" href="https://siminalstudio.com/fi/">
+<link rel="alternate" hreflang="en" href="https://siminalstudio.com/">
+<link rel="alternate" hreflang="et" href="https://siminalstudio.com/et/">
+<link rel="alternate" hreflang="fi" href="https://siminalstudio.com/fi/">
+<link rel="alternate" hreflang="x-default" href="https://siminalstudio.com/">
+</head>
+<body data-view="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="lift" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent=".68"/><feFuncG type="gamma" amplitude="1" exponent=".68"/><feFuncB type="gamma" amplitude="1" exponent=".68"/></feComponentTransfer></filter></svg>
+<header>
+  <a class="mark" href="#home">SIMINAL STUDIO</a>
+  <nav>
+    <a href="#home" data-nav="home">Etusivu</a>
+    <a href="#work" data-nav="work">Projektit</a>
+    <a href="#services" data-nav="services">Palvelut</a>
+    <a href="#about" data-nav="about">Studio</a>
+    <a href="#contact" data-nav="contact">Yhteystiedot</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Kieli"><a href="/" hreflang="en" lang="en" data-l="en">EN</a><a href="/et/" hreflang="et" lang="et" data-l="et">ET</a><a href="/fi/" hreflang="fi" lang="fi" data-l="fi" aria-current="true">FI</a></div>
+</header>
+
+<main>
+<section class="view on" id="v-home">
+  <div class="hero">
+    <h1><span>Tilasuunnittelu ja</span> <span>visualisointi</span></h1>
+    <p>Harkitut tilat, jotka heräävät eloon.</p>
+  </div>
+  <div class="sec s-services"><div class="wrap">
+    <div class="svc-head"><h2>Palvelut</h2><a class="btn-line" href="#services">Lisää palveluista</a></div>
+    <ol class="svc4">
+      <li><b>1</b><h3>Käyttäjätutkimus</h3><p>Raportti käyttäjien tarpeista, tottumuksista ja vaatimuksista, tarvittaessa käyttäjäpersoonineen.</p></li>
+      <li><b>2</b><h3>Tilasuunnittelu</h3><p>Konsepti, joka sisältää tunnelmatauluja, materiaaliehdotuksia, pohjaratkaisun, opastuksen ja kokemussuunnittelun.</p></li>
+      <li><b>3</b><h3>Tekniset piirustukset</h3><p>Mitoitetut piirustukset valmistusta ja rakentamista varten: valaistus, kalusteet, pinnat ja varusteet.</p></li>
+      <li><b>4</b><h3>3D-visualisointi</h3><p>3D-malli ja fotorealistisia kuvia.</p></li>
+    </ol>
+  </div></div>
+  <div class="sec s-projects"><div class="wrap">
+    <h2>Valitut projektit</h2>
+    <div class="grid grid3">
+      <a class="card" href="#seaside-flat" style="text-decoration:none"><div class="ph img-seaside" role="img" aria-label="Olohuone tummansinisellä kulmasohvalla ja korkeilla ikkunoilla hämärässä"></div><h3>Merenranta-asunto Tallinnassa</h3><div class="meta">Asiakastyö · Koti</div></a>
+      <a class="card" href="#forest-house" style="text-decoration:none"><div class="ph img-forest" role="img" aria-label="Ruokailutila pyöreällä pöydällä, kierreportaalla ja rottinkisella riippuvalaisimella"></div><h3>Metsätalo</h3><div class="meta">Konsepti · Koti</div></a>
+    <a class="card" href="#work" style="text-decoration:none"><div class="ph" style="--a:#a0948a;--b:#d3b98f">Kuva tulossa</div><h3>Toimistosuunnittelu</h3><div class="meta">Konsepti · Liiketila</div></a>
+    </div>
+    <p style="margin:2.5rem 0 0;max-width:none;text-align:center"><a class="btn-line" href="#work">Katso kaikki projektit</a></p>
+  </div></div>
+  <div class="sec s-about"><div class="about-lamp">
+    <div class="al-photo" role="img" aria-label="Ikkunan vieressä hehkuva lattiavalaisin, auringonvaloa ja varjoja seinällä"></div>
+    <div class="al-wall">
+      <div class="al-txt">
+        <h2>Suunnittelua ihmiset mielessä.</h2>
+        <p>Olen Elde, tilasuunnittelija Helsingissä ja Tallinnassa. Minua kiinnostaa, miten ihmiset todella käyttävät tilojaan, ja suunnittelen sen pohjalta, mitä saan selville.</p>
+        <p style="margin-top:1.75rem"><a class="btn-line" href="#about">Lisää studiosta</a></p>
+      </div>
+    </div>
+  </div></div>
+  <div class="band">
+    <div><h2>Tarvitsetko apua tilan suunnittelussa?</h2><p>Kerro, mihin tilaa tarvitaan ja kuka sitä käyttää.</p></div>
+    <a class="btn" href="mailto:siminalstudio@gmail.com">Ota yhteyttä</a>
+  </div>
+</section>
+
+<section class="view" id="v-work">
+  <div class="wrap pad">
+    <h2 style="margin-bottom:2.25rem">Projektit</h2>
+    <div class="grid" id="projects">
+      <article class="card" data-kind="client" data-type="home"><a href="#seaside-flat" style="text-decoration:none"><div class="ph img-seaside" role="img" aria-label="Olohuone tummansinisellä kulmasohvalla ja korkeilla ikkunoilla hämärässä"></div><h3>Merenranta-asunto Tallinnassa</h3></a><div class="meta">Asiakastyö · Koti</div><p class="meta" style="margin-top:.5rem"><a href="#seaside-flat">Avaa projekti</a></p></article>
+      <article class="card" data-kind="concept" data-type="home"><a href="#forest-house" style="text-decoration:none"><div class="ph img-forest" role="img" aria-label="Ruokailutila pyöreällä pöydällä, kierreportaalla ja rottinkisella riippuvalaisimella"></div><h3>Metsätalo</h3></a><div class="meta">Konsepti · Koti</div><p class="meta" style="margin-top:.5rem"><a href="#forest-house">Avaa projekti</a></p></article>
+      <article class="card" data-kind="concept" data-type="commercial"><div class="ph" style="--a:#6f655b;--b:#c7a77e">Kuva tulossa</div><h3>Toimistosuunnittelu</h3><div class="meta">Konsepti · Liiketila</div>
+        <details><summary>Tutkimus</summary><dl><dt>Kenelle se on</dt><dd>Kirjoitettavana.</dd><dt>Mitä he tarvitsivat</dt><dd>Kirjoitettavana.</dd><dt>Mitä se muutti suunnittelussa</dt><dd>Kirjoitettavana.</dd></dl></details></article>
+      <article class="card" data-kind="concept" data-type="exhibition"><div class="ph" style="--a:#7d8a6f;--b:#b99a62">Kuva tulossa</div><h3>Näyttelykonsepti</h3><div class="meta">Konsepti · Näyttely</div>
+        <details><summary>Tutkimus</summary><dl><dt>Kenelle se on</dt><dd>Kirjoitettavana.</dd><dt>Mitä he tarvitsivat</dt><dd>Kirjoitettavana.</dd><dt>Mitä se muutti suunnittelussa</dt><dd>Kirjoitettavana.</dd></dl></details></article>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-services">
+  <div class="s-hero" role="img" aria-label="Katse alas kaartuvia betoniportaita pitkin">
+    <div class="wrap"><h1>Mitä tarjoan</h1>
+    <p>Koteihin, kahviloihin, klinikoihin ja muihin julkisiin tiloihin, uudiskohteiden asuntoihin, näyttelyihin ja tapahtumiin.</p></div>
+  </div>
+  <div class="wrap pad svc-list">
+    <div class="svc"><h3>1. Käyttäjätutkimus</h3><div><p>Saat raportin tilan käyttäjien vaatimuksista ja tarpeista, tarvittaessa käyttäjäpersoonineen. Se on perusta jokaiselle sen jälkeiselle suunnittelupäätökselle.</p><button class="gi ex" style="background-image:var(--ex1)" aria-label="Avaa kuva: Esimerkki: kokemuksesta tilallisiin vaatimuksiin"></button><span class="ex-cap">Esimerkki: kokemuksesta tilallisiin vaatimuksiin. Suurenna napsauttamalla.</span></div></div>
+    <div class="svc"><h3>2. Tilasuunnittelu</h3><div><p>Saat suunnittelukonseptin, johon kuuluvat tunnelmataulut, materiaaliehdotukset, pohjaratkaisu, opastus ja tilassa liikkumisen kokemus. Se rakentuu tutkimuksen varaan ja toimii samalla ohjeena koko muulle projektille.</p><button class="gi ex" style="background-image:var(--ex2)" aria-label="Avaa kuva: Esimerkki: makuuhuoneen tila- ja materiaalikonsepti"></button><span class="ex-cap">Esimerkki: makuuhuoneen tila- ja materiaalikonsepti. Suurenna napsauttamalla.</span></div></div>
+    <div class="svc"><h3>3. Tekniset piirustukset</h3><div><p>Mitoitetut piirustukset, jotka laaditaan suunnitelmaksi niille, jotka valmistavat ja rakentavat tilan. Ne kattavat valaistuksen, kalustepiirustukset, tarvittaessa pohjapiirrokset sekä materiaalien, kalusteiden ja varusteiden valinnat.</p><button class="gi ex" style="background-image:var(--ex3)" aria-label="Avaa kuva: Esimerkki: kylpyhuoneen tekniset piirustukset"></button><span class="ex-cap">Esimerkki: kylpyhuoneen tekniset piirustukset. Suurenna napsauttamalla.</span></div></div>
+    <div class="svc"><h3>4. Fotorealistinen 3D-visualisointi</h3><div><p>Oikeassa mittakaavassa rakennettu 3D-malli ja fotorealistisia kuvia, jotta voit nähdä tilan jo ennen kuin se on olemassa. Se on osa suunnitteluprosessia ja saatavilla myös erillisenä palveluna.</p><button class="gi ex" style="background-image:var(--ex4);aspect-ratio:1600/780" aria-label="Avaa kuva: Esimerkki: 3D-mallista renderöintiin"></button><span class="ex-cap">Esimerkki: 3D-mallista renderöintiin. Suurenna napsauttamalla.</span></div></div>
+    <p style="margin-top:3rem"><a class="btn-line" href="#contact">Ota yhteyttä</a></p>
+  </div>
+</section>
+
+<section class="view" id="v-about">
+  <div class="ab-hero wrap">
+    <h1><span>Sinun ei tarvitse sopeutua tilaan.</span><span class="l2">Tila pitäisi suunnitella toimimaan sinua varten.</span></h1>
+    <p class="intro">Tilat vaikuttavat siihen, miten tunnemme, ajattelemme, käyttäydymme, olemme vuorovaikutuksessa ja liikumme arjessa. Ennen kuin ajattelen ratkaisuja, haluan ymmärtää, kenelle tila on tarkoitettu, miten he sitä käyttävät ja mitä he siltä todella tarvitsevat.</p>
+  </div>
+
+  <section class="ab-beyond wrap" aria-labelledby="ab-h2a">
+    <h2 id="ab-h2a">Suunnittelua ulkonäköä pidemmälle.</h2>
+    <div class="ab-txt">
+      <p class="lead">Tilasuunnittelu on enemmän kuin kalusteiden, materiaalien, värien tai pohjaratkaisujen valintaa. Kyse on siitä, miltä tila tuntuu, miten se toimii ja miten se tukee sen käyttäjiä.</p>
+      <p>Tila voi näyttää kauniilta ja silti olla epämukava, sekava tai vaikeakäyttöinen. Uskon, että toiminnan ja estetiikan tulee tukea toisiaan, ja että suunnittelupäätösten tulee perustua tutkimukseen, todellisiin tarpeisiin ja arjen kokemuksiin eikä trendeihin tai oletuksiin.</p>
+    </div>
+  </section>
+
+  <section class="ab-incl" aria-labelledby="ab-h2b">
+    <div class="ab-incl-in">
+      <div>
+        <h2 id="ab-h2b">Suunnittelua ihmiset mielessä.</h2>
+        <p>En usko suunnitteluun kuvitellulle keskivertoihmiselle. Tarpeemme, herkkyytemme, kykymme ja tapamme kokea tiloja ovat erilaisia, mutta nämä erot jäävät usein huomaamatta.</p>
+        <p>Olen erityisen kiinnostunut inklusiivisesta ja esteettömästä suunnittelusta, mukaan lukien neuromoninaisuus, aistiherkkyydet, vammat ja tarpeet, joita ei aina ole helppo tunnistaa tai pukea sanoiksi. Haluan, että ihmiset voivat vapaasti kertoa tarpeistaan murehtimatta, että heidän toiveensa ovat epätavallisia tai kohtuuttomia.</p>
+        <p class="welcome">Mikään tarve ei ole minulle liian epätavallinen.</p>
+      </div>
+      </div>
+  </section>
+
+  <section class="ab-areas wrap" aria-labelledby="ab-h2c">
+    <h2 id="ab-h2c" class="sr">Suunnittelualueet</h2>
+    <dl class="ab-list">
+      <div><dt>Asuintilat</dt><dd>Kodit ja asunnot, jotka muotoillaan ihmisten elämäntavan, rutiinien ja tarpeiden mukaan.</dd></div>
+      <div><dt>Työpaikat</dt><dd>Toimistot, jotka tukevat hyvinvointia, keskittymistä, yhteistyötä ja erilaisia työskentelytapoja.</dd></div>
+      <div><dt>Julkiset tilat</dt><dd>Ympäristöt, jotka ovat esteettömiä, intuitiivisia ja kutsuvia käyttäjilleen.</dd></div>
+      <div><dt>Näyttelyt ja tapahtumat</dt><dd>Tilat, jotka muotoillaan liikkumisen, vuorovaikutuksen, tunnelman ja kävijäkokemuksen ympärille.</dd></div>
+    </dl>
+  </section>
+
+  <section class="ab-how wrap" aria-labelledby="ab-h2d">
+    <h2 id="ab-h2d">Toimintatapani.</h2>
+    <ol class="ab-steps">
+      <li><span class="n">01</span><h3>Ymmärrä</h3><p>Tutki ihmisiä, tarpeita ja ongelmia ennen ratkaisujen määrittelyä. Hyvä suunnittelu alkaa siitä, että ymmärtää, mitä oikeasti tarvitaan, eikä oleta.</p></li>
+      <li><span class="n">02</span><h3>Tutki vaihtoehtoja</h3><p>Muuta ideat harkituiksi, toimiviksi suunnitteluratkaisuiksi. Jätä tilaa erilaisille tarpeille, näkökulmille ja käyttötavoille, myös niille, jotka usein jäävät huomaamatta.</p></li>
+      <li><span class="n">03</span><h3>Hio</h3><p>Testaa, säädä ja kehitä suunnitelmaa projektin edetessä. Suunnittelu onnistuu harvoin kaikessa heti ensimmäisellä kerralla, ja sen tulee olla avoin muutoksille.</p></li>
+      <li><span class="n">04</span><h3>Ratkaise</h3><p>Yhdistä toiminta, estetiikka ja tarkoitus. Suunnittelun tulee toimia hyvin, tuntua oikealta ja palvella todellista tarkoitusta trendien seuraamisen sijaan.</p></li>
+    </ol>
+  </section>
+
+  <section class="ab-name wrap" aria-labelledby="ab-h2n">
+    <div class="pic" role="img" aria-label="Pitkä kaareva käytävä, jonka päässä on valoa"></div>
+    <div>
+      <h2 id="ab-h2n">Miksi Siminal?</h2>
+      <p class="lead" data-i18n="siminal_lead">Nimi tulee sanasta <i>liminal</i>: välitilat, kuten käytävät, kynnykset ja tyhjät salit, joissa et ole vielä täällä etkä siellä.</p>
+      <p>Rakastan niitä, koska ne ovat tyhjä kangas. Ne heräävät eloon vasta kun ihmiset saapuvat, ja siitä minä aloitan: ihmisistä.</p>
+    </div>
+  </section>
+
+  <section class="ab-me r wrap" aria-labelledby="ab-h2g">
+    <div>
+      <h2 id="ab-h2g">Elde Siilbek</h2>
+      <p class="role">Tilasuunnittelija ja Siminal Studion perustaja</p>
+      <p>Taustani kattaa huonekalu- ja tuotesuunnittelun, sisustuksen, tilasuunnittelun ja yhteissuunnittelun. Olen työskennellyt ja opiskellut eri suunnittelualoilla, jotka kaikki vaikuttavat siihen, miten lähestyn ongelmia ja teen tutkimusta, ja muokkaavat luovuuttani, käytännönläheistä ajatteluani ja kiinnostustani siihen, miten ihmiset kokevat ympäröivän maailman.</p>
+      <p>Nautin suuresti ongelmien tutkimisesta, oletusten kyseenalaistamisesta ja sellaisten mahdollisuuksien löytämisestä, jotka eivät ole heti ilmeisiä.</p>
+    </div>
+    <div class="portrait"><img src="/img/b8f2c7ff81.jpg" alt="Elde Siilbekin muotokuva"></div>
+  </section>
+
+  <section class="ab-cv wrap" aria-labelledby="ab-h2h">
+    <h2 id="ab-h2h" class="sr">Koulutus ja osaaminen</h2>
+    <div>
+      <h3>Koulutus</h3>
+      <p><b>MA — Collaborative and Industrial Design</b><br>Aalto-yliopisto</p>
+      <p><b>BA — Furniture Design and Restoration</b><br>Pallas University of Applied Sciences</p>
+    </div>
+    <div>
+      <h3>Osaamisalueet</h3>
+      <ul>
+        <li>Tila- ja sisustussuunnittelu</li><li>Huonekalu- ja tuotesuunnittelu</li><li>Ihmiskeskeinen suunnittelu ja tutkimus</li><li>Yhteis- ja palvelumuotoilu</li><li>Konseptinkehitys</li><li>Suunnittelun kehitys ja tekniset piirustukset</li><li>3D-mallinnus ja visualisointi</li><li>Käyttäjäkokemus ja käytettävyys</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ab-close">
+    <div class="wrap">
+      <p>Sinun ei tarvitse sopia kenenkään toisen käsitykseen normaalista. Tarpeesi ovat osa suunnittelua.</p>
+      <a class="btn" href="#contact">Ota yhteyttä</a>
+    </div>
+  </section>
+</section>
+<section class="view" id="v-contact">
+  <div class="contact">
+    <div class="cgrid">
+      <div>
+        <h2>Onko sinulla projekti mielessä?</h2>
+        <p>Teen eri mittakaavan projekteja ja räätälöin palvelut tarpeidesi mukaan. Kerro minulle vähän ideastasi ja siitä, mitä etsit, niin keskustelemme laajuudesta ja hinnasta sähköpostitse. Voit rohkeasti liittää mukaan linkin valokuviin, luonnoksiin tai muihin esimerkkeihin, jotka auttavat herättämään ideasi eloon.</p>
+        <p style="margin-top:2rem"><a class="mail" href="mailto:siminalstudio@gmail.com">siminalstudio@gmail.com</a></p>
+        <p style="margin-top:.6rem;color:#b9b2a8">Helsinki / Tallinn</p>
+      </div>
+      <form id="cform" name="contact" novalidate>
+        <input type="hidden" name="access_key" value="c3801a2e-487b-4e9a-b00c-7bd5f8ad87b2">
+        <input type="hidden" name="subject" value="New message from siminalstudio.com">
+        <input type="hidden" name="from_name" value="Siminal Studio website">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+        <label for="c-name">Nimi</label>
+        <input id="c-name" name="name" type="text" autocomplete="name" required>
+        <label for="c-email">Sähköpostiosoite</label>
+        <input id="c-email" name="email" type="email" autocomplete="email" required>
+        <label for="c-msg">Viesti</label>
+        <textarea id="c-msg" name="message" rows="6" required></textarea>
+        <label for="c-links">Linkki valokuviin tai tiedostoihin (valinnainen)</label>
+        <input id="c-links" name="links" type="text" autocomplete="off">
+        <p class="meta" style="color:#a39a8f">Valokuvat ja tiedostot käyvät Driven, Dropboxin tai WeTransferin linkkinä.</p>
+        <div class="frow"><span></span><button type="submit" class="btn">Lähetä viesti</button></div>
+        <p id="cstatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="view" id="v-forest-house">
+  <div class="phero"><p class="meta" style="color:#c9c2b8;margin-bottom:.8rem">Konsepti · Koti</p><h1>Metsätalo</h1><p>Koti asiakkaalle, joka haluaa elää vehreydessä koiran ja kissan kanssa. Toistaiseksi on suunniteltu eteinen, keittiö, ruokailutila ja olohuone.</p></div>
+  <div class="wrap proj">
+    <div class="gal"><button class="gi wide" style="background-image:var(--house)" aria-label="Avaa kuva: Olohuone hämärässä viininpunaisella sohvalla, marmorisella sohvapöydällä ja paperisella riippuvalaisimella"></button><button class="gi " style="background-image:var(--r1)" aria-label="Avaa kuva: Olohuone vihreälaattaisella kulmatakalla, nojatuolilla ja marmorisella sohvapöydällä"></button><button class="gi " style="background-image:var(--r3)" aria-label="Avaa kuva: Olohuone, jossa kaari-ikkuna puutarhaan, viininpunainen sohva ja marmorinen sohvapöytä"></button><button class="gi " style="background-image:var(--r8)" aria-label="Avaa kuva: Lasiset kaksoisovet ruokailutilasta eteiseen"></button><button class="gi " style="background-image:var(--r9)" aria-label="Avaa kuva: Keittiö tummansinisillä kaapeilla, marmorisella työtasolla ja vihreillä baarijakkaroilla"></button><button class="gi " style="background-image:var(--r11)" aria-label="Avaa kuva: Keittiö korkeilla tummilla kaapeilla, messinkisillä kahvoilla ja punaisella käytävämatolla"></button><button class="gi " style="background-image:var(--r13)" aria-label="Avaa kuva: Ruokapöytä neljällä tuolilla, kierreportaat ja olohuone taustalla"></button></div>
+    <div class="two" style="margin-top:5rem"><div><h2>Projektista</h2><p>Metsätalo on koti asiakkaalle, joka tekee etätyötä, asuu koiran ja kissan kanssa ja arvostaa rauhaa, luontoa ja yksityisyyttä. Hän remontoi vanhaa taloa ja pitää tummasta, kodikkaasta ilmeestä.</p><p style="margin-top:1rem">Suunnittelun piti ratkaista muutama asia: meluisat naapurit, matalista pinnoista johtuva selkäkipu, koira ja kissa, joilla kummallakin on oma tilantarve, sekä toive siivota mahdollisimman vähän. Toistaiseksi on suunniteltu eteinen, keittiö, ruokailutila ja olohuone. Muut huoneet ovat vielä tulossa.</p></div>
+    <dl class="facts"><dt>Asiakas</dt><dd>Etätyöntekijä, jolla on koira ja kissa</dd><dt>Laajuus</dt><dd>Eteinen, keittiö, ruokailutila, olohuone</dd><dt>Työ</dt><dd>Tutkimus, vaatimukset, vyöhykejako, pohjapiirrokset, materiaalit, visualisointi</dd></dl></div>
+    <h2>Miten työskentelin</h2>
+    <div class="step solo"><div><h3>Tutkimus</h3><p>Aloitin asiakasprofiilista ja listasin sen jälkeen ongelmat, joita hän kohtaa joka päivä, sekä tavoitteet, jotka kodin tulee täyttää.</p><p style="margin-top:1rem">Ongelmiin kuuluivat meluisat naapurit, selkäkipu, liian matalat ja kapeat pinnat, eläinten karvat, sekasotku, kulmakeittiöt, ruoan hajut ja koiran pesu. Tavoitteina olivat takka, kestävät pinnat, mahdollisimman vähän siivousta, työn pitäminen erillään muusta elämästä, tilaa kasveille ja yrteille, aikaa ulkona sekä eläimet, jotka voivat hyvin ja ovat aktiivisia.</p></div></div>
+    <div class="step solo"><div><h3>Vaatimukset</h3><p>Tämä on vaihe, joka muokkaa kaiken sen jälkeen tulevan. Vaatimusmäärittelyn avulla käänsin jokaisen ongelman ja tavoitteen asiaksi, jonka suunnittelun on tehtävä.</p><dl class="req"><dt>Hiljaisuus ja erillisyys</dt><dd>Meluisat naapurit ja toive pitää työ erillään muusta elämästä muuttuivat täysin erilliseksi kotitoimistoksi, etäisyydeksi naapureihin ja tilaksi, jossa saa pitää ääntä.</dd><dt>Keho ja pinnat</dt><dd>Selkäkipu sekä liian matalat ja kapeat pinnat muuttuivat tavallista korkeammiksi ja syvemmiksi pinnoiksi, ei raskaita nostoja lattiatasolta ja pehmeiksi, ennakoitaviksi mitoiksi. Suihku, jossa ei ollut paikkaa istua tai nojata, muuttui suihkuksi, jossa tälle on pinta-alaa.</dd><dt>Eläimet</dt><dd>Koira ja kissa, jotka tarvitsevat tilaa toisistaan, muuttuivat kummallekin omaksi paikaksi sisällä, kissalle korkeammiksi paikoiksi, tavaksi pestä koira ja pihaksi kaikille.</dd><dt>Helppo siivota</dt><dd>Eläinten karvat, sekasotku ja tavoite siivota mahdollisimman vähän muuttuivat lyhytkarvaiseksi matoksi, puuksi, saumaltaan sileäksi laatoitukseksi, kivi- ja keraamisiksi pinnoiksi, ilman rakoja asennetuiksi kalusteiksi, joihin pöly ei kerry, sekä vähäiseksi ja suljetuksi säilytykseksi oleskelutiloissa.</dd><dt>Keittiö ja ruokailu</dt><dd>Kulmakeittiöt, terävät kulmat ja ruoan hajut muuttuivat suoraksi, puoliksi erilliseksi keittiöksi ja suureksi ruokapöydäksi.</dd><dt>Lämpö ja tunnelma</dt><dd>Kallis lämmitys ja toive kodikkaasta, hengittävästä kodista muuttuivat takaksi, joka säilyttää lämmön, kalusteiksi, jotka eivät tunnu raskailta, ja kodikkaaksi, hämyisäksi ilmeeksi. Kasvien ja yrttien kasvatus muuttui kasvihuoneeksi.</dd></dl></div></div>
+    <div class="step solo"><div><h3>Konsepti</h3><p>Kun vaatimukset oli asetettu, valitsin materiaalit ja kokosin inspiraatiota tunnelmatauluksi kodikasta, hämyistä ilmettä varten.</p><div class="gal moodb"><button class="gi" style="background-image:var(--mood)" aria-label="Avaa kuva: Konseptin tunnelmataulu olohuoneelle, eteiselle, portaille, keittiölle ja ruokailutilalle"></button></div><span class="ex-cap">Konseptin tunnelmataulu. Suurenna napsauttamalla.</span></div></div>
+    <div class="step"><div><h3>Vyöhykkeet</h3><p>Seuraavaksi ryhmittelin tarpeet vyöhykkeiksi: ulkotila, oleskelu ja lepo, keittiö ja ruoka, työ, sisäänkäynti ja hygienia. Sen jälkeen pohdin, miten ihmiset ja eläimet liikkuvat niiden välillä.</p></div><figure><img src="/img/b5208848d4.webp" alt="Vyöhykkeiden kuplakaavio: ulkotila, oleskelu ja lepo, makuuhuone, keittiö ja ruoka, työ, sisäänkäynti, hygienia ja WC" loading="lazy"></figure></div>
+    <div class="step"><div><h3>Pohjapiirrokset</h3><p>Vyöhykkeistä tuli pohjapiirroksia ja huonejako kahteen kerrokseen. Alakerrassa ovat eteinen, WC, keittiö, ruokailu- ja oleskelutilat, talvipuutarha ja terassi. Yläkerrassa ovat makuuhuone, kylpyhuone, pesuhuone, harrastehuone ja parveke.</p></div><figure class="tall"><img src="/img/a48e409113.webp" alt="Talon räjäytetty aksonometria, jossa alakerran ja yläkerran huoneet on nimetty" loading="lazy"></figure></div>
+    <p style="margin-top:3rem"><a href="#work">Takaisin kaikkiin projekteihin</a></p>
+  </div>
+</section>
+<section class="view" id="v-seaside-flat">
+  <div class="phero sea"><p class="meta" style="color:#c9c2b8;margin-bottom:.8rem">Asiakastyö · Koti</p><h1>Merenranta-asunto Tallinnassa</h1><p>Asunto Tallinnassa, joka on suunniteltu huone huoneelta: olohuone, makuuhuone, keittiö, eteinen, kylpyhuone ja suihkuhuone.</p></div>
+  <div class="wrap proj">
+    <div class="gal"><button class="gi wide" style="background-image:var(--s1)" aria-label="Avaa kuva: Olohuone tummansinisellä kulmasohvalla, rahilla ja kolmella korkealla ikkunalla hämärässä"></button><button class="gi" style="background-image:var(--s2)" aria-label="Avaa kuva: Makuuhuone ruosteenoranssilla sängyllä, kaarevalla sängynpäädyllä ja seinävalaisimilla"></button><button class="gi" style="background-image:var(--s3)" aria-label="Avaa kuva: Makuuhuone, jossa korkea vaalean tammen sävyinen sisäänrakennettu vaatekaappi parvekkeen oven vieressä"></button><button class="gi" style="background-image:var(--s4)" aria-label="Avaa kuva: Avattu vaatekaappi, jossa näkyy valaistu ripustustila ja laatikot"></button><button class="gi" style="background-image:var(--s5)" aria-label="Avaa kuva: Keittiö marmoritasoisella saarekkeella, uritetulla puujalustalla ja kahdella jakkaralla"></button><button class="gi" style="background-image:var(--s6)" aria-label="Avaa kuva: Eteinen peilipintaisella liukuovikaapilla ja kenkähyllyillä"></button><button class="gi" style="background-image:var(--s7)" aria-label="Avaa kuva: Eteinen sisäänrakennetulla säilytyksellä sekä vihreällä penkillä ja koukuilla"></button><button class="gi" style="background-image:var(--s8)" aria-label="Avaa kuva: Kylpyhuone vihreillä kaapeilla, pesukoneella, terrazzoseinällä ja valaistulla soikealla peilillä"></button><button class="gi" style="background-image:var(--s9)" aria-label="Avaa kuva: Kylpyhuone pyöreällä taustavalaistulla peilillä, vihreällä pesualustasäilytyksellä ja lasisella suihkuseinällä"></button><button class="gi" style="background-image:var(--s10)" aria-label="Avaa kuva: Kylpyhuone vihreällä pesualustasäilytyksellä, suihkulla ja seinäkiinnitteisellä wc-istuimella"></button><button class="gi" style="background-image:var(--s11)" aria-label="Avaa kuva: Kylpyhuone punaisilla kaapeilla, ammeella ja terrazzolattialla"></button><button class="gi" style="background-image:var(--s12)" aria-label="Avaa kuva: Kylpyhuone korkealla punaisella kaapilla, tammihyllyillä ja seinäkiinnitteisellä wc-istuimella"></button></div>
+    <div class="two" style="margin-top:5rem"><div><h2>Projektista</h2><p>Asunto suunniteltiin kokonaisuutena, jokainen huone yksityiskohtaisesti: olohuone kulmasohvalla, makuuhuone sisäänrakennetulla säilytyksellä, keittiö saarekkeella ja avohyllyillä, eteinen sisäänrakennetulla säilytyksellä, punainen kylpyhuone ja vihreä suihkuhuone.</p></div>
+    <dl class="facts"><dt>Tyyppi</dt><dd>Asiakastyö, koti</dd><dt>Huoneet</dt><dd>Olohuone, makuuhuone, keittiö, eteinen, kylpyhuone, suihkuhuone</dd><dt>Työ</dt><dd>Sisustus- ja kalustesuunnittelu, visualisointi</dd></dl></div>
+    <h2>Miten työskentelin</h2>
+    <div class="step solo"><div><p>Projekti muotoutui noin kahden vuoden aikana. Asiakas otti minuun yhteyttä halutessaan apua kotinsa suunnitteluun, ja asiakkaat, ihana nuori pariskunta Tallinnasta, tiesivät toiveensa selvästi. Heidän tietoisuutensa omista tottumuksistaan ja mieltymyksistään auttoi suunnitteluprosessissa suuresti.</p><p>Keskustelumme ja hänen inspiraatiotaulunsa osoittivat tarpeen modernille linjakkuudelle sekä rauhallisten ja aktiivisten värien tanssille. Lähestyin jokaista huonetta uutena tilana, jolla on omat syynsä olla olemassa, ja säilytin samalla tasaisen käsialan koko asunnossa.</p><p>Kuuntelin häntä tarkasti ja käytin vaatimusmäärittelyä, ohjelmistokehityksestä lainaamaani käytäntöä. Se tuotti selkeät ohjeet siitä, mitä pariskunta haluaa pystyä tekemään tilassaan. Se on vankka perusta mille tahansa projektille eikä rajoita tilasuunnittelua jäykillä säännöillä. Usein en noudattanut ratkaisua, jota asiakas pyysi, vaan ohjasin sen siihen, mitä todella tarvittiin, ja selitin sen perusteellisesti. Asiakas löysi siitä selkeyttä ja tyytyväisyyttä.</p><p>Tila- ja vaatimuskonsepti laadittiin ja varmennettiin, ja siitä tehtiin oikea 3D-malli teknisine eritelmineen, joten sisustus- ja kalustesuunnittelu oli valmis valmistettavaksi. Fotorealistiset kuvat auttoivat minua välittämään ratkaisun, jotta asiakas sai yksityiskohtaisen kuvan pelkän mielikuvituksen varassa olemisen sijaan.</p></div></div>
+    <h2 style="margin-top:5rem">Huone huoneelta</h2><p class="meta" style="max-width:62ch">Jokaisesta huoneesta: mitä asiakkaat tarvitsivat, tunnelmataulut ja valmistusta varten tehdyt piirustukset. Piirustukset ovat viroksi, koska ne tehtiin asiakkaalle. Suurenna napsauttamalla kuvaa.</p><div class="room"><h3>Olohuoneen hyllyt</h3><p class="meta">Mitä asiakkaat tarvitsivat</p><ul class="nl"><li>Kodikas, eheä, käytännöllinen</li><li>Lukunurkkaus</li><li>Avohyllyt ikkunoiden eteen</li><li>Tilaa kirjoille, kaukosäätimille ja muille pienille esineille</li><li>Piilottaa pistorasiat</li><li>Hyllyt television ympärille</li><li>Paikkoja, joihin kahvikupin voi nojata</li><li>Mahdollisesti seinäpinnoitteita, ja kalusteet, joita voi siirtää perheen tarpeiden muuttuessa</li></ul><div class="gal docs"><button class="gi" style="background-image:var(--d16)" aria-label="Avaa kuva: Olohuoneen hyllyt: Hyllyjen sijoittelu huoneessa ja materiaalit"></button><button class="gi" style="background-image:var(--d17)" aria-label="Avaa kuva: Olohuoneen hyllyt: Mitoitettu piirustus: pohja ja leikkaus C-C"></button><button class="gi" style="background-image:var(--d18)" aria-label="Avaa kuva: Olohuoneen hyllyt: Mitoitettu piirustus: leikkaukset A-A ja B-B"></button></div></div><div class="room"><h3>Makuuhuone</h3><p class="meta">Mitä asiakkaat tarvitsivat</p><ul class="nl"><li>Matto, joka peittää koko lattian</li><li>Väljät verhot, jotka laskeutuvat lattiaan, eivät välttämättä pimennysverhot</li><li>Tilavat yöpöydät</li><li>Ketunpunaista ja tummansinistä sävyä sekä beige sävy sängynpäädyn seinällä</li><li>Näyttävä, pehmeä riippuva kattovalaisin kauko-ohjattavalla himmentimellä</li><li>Vaatekaappi kahdelle: toisella puolella enemmän koreja, toisella enemmän ripustustilaa, mekot huomioiden</li><li>Ylähyllyille vuodevaatteet, tavalliset saranaovet ja valaistus kaapin sisällä</li><li>Huomioida verhot ja ilmanvaihtolaite, ja antaa kaapin ulottua kattoon</li></ul><div class="gal docs"><button class="gi" style="background-image:var(--d11)" aria-label="Avaa kuva: Makuuhuone: Konseptin tunnelmataulu"></button><button class="gi" style="background-image:var(--d12)" aria-label="Avaa kuva: Makuuhuone: Materiaalien tunnelmataulu"></button><button class="gi" style="background-image:var(--d13)" aria-label="Avaa kuva: Makuuhuone: Mitoitettu piirustus: sängynpääty ja yöpöytä"></button><button class="gi" style="background-image:var(--d14)" aria-label="Avaa kuva: Makuuhuone: Kaapit 3D-näkymissä"></button><button class="gi" style="background-image:var(--d15)" aria-label="Avaa kuva: Makuuhuone: Mitoitettu piirustus: vaatekaappi suljettuna ja avattuna"></button></div></div><div class="room"><h3>Eteinen ja käytävä</h3><p class="meta">Mitä asiakkaat tarvitsivat</p><ul class="nl"><li>Istumapaikka</li><li>Huomioida märät kengät</li><li>Koukut muutamalle takille</li><li>Valaistus kaappien sisällä</li><li>Pääsy lämmityskeräimelle</li><li>Peili</li><li>Säilytystä tarvitaan kengille, ulkovaatteille, hatuille, huiveille ja käsineille, reppuille, laukuille ja urheiluvälineille, avaimille ja lompakolle, pantillisille pulloille, moppille ja silityslaudalle, retkeilyvarusteille, laitteiden asiakirjoille, johdoille ja latureille, koristeille, valokuva-albumeille, kenkien hoitotuotteille ja lääkkeille</li></ul><div class="gal docs"><button class="gi" style="background-image:var(--d7)" aria-label="Avaa kuva: Eteinen ja käytävä: Konseptin tunnelmataulu"></button><button class="gi" style="background-image:var(--d8)" aria-label="Avaa kuva: Eteinen ja käytävä: Materiaalien tunnelmataulu"></button><button class="gi" style="background-image:var(--d9)" aria-label="Avaa kuva: Eteinen ja käytävä: Mitoitettu piirustus: peilipuoli"></button><button class="gi" style="background-image:var(--d10)" aria-label="Avaa kuva: Eteinen ja käytävä: Mitoitettu piirustus: istumapuoli"></button></div></div><div class="room"><h3>Kylpyhuone</h3><p class="meta">Mitä asiakkaat tarvitsivat</p><ul class="nl"><li>Vaihtaa peili, mieluiten LED-valolla ja huurtumisenestolämmityksellä</li><li>Korkea kaappi ja kapea hylly oven viereen</li><li>Vessapaperi kapeassa hyllyssä</li><li>Pääsy kattoluukulle ja pistorasioille</li><li>Piilottaa pieni kertyvä sälä</li><li>Valaisin, joka mahtuu kaapin alle, noin 30 cm</li><li>Vaihtaa kaapin nupit</li><li>Mahdollisimman vähän tavaroita lattialla</li></ul><div class="gal docs"><button class="gi" style="background-image:var(--d1)" aria-label="Avaa kuva: Kylpyhuone: Inspiraatio ja materiaalit"></button><button class="gi" style="background-image:var(--d2)" aria-label="Avaa kuva: Kylpyhuone: Mitoitettu piirustus: pohja ja leikkaus A-A"></button><button class="gi" style="background-image:var(--d3)" aria-label="Avaa kuva: Kylpyhuone: Mitoitettu piirustus: leikkaus B-B ja materiaalit"></button></div></div><div class="room"><h3>Suihkuhuone</h3><p class="meta">Mitä asiakkaat tarvitsivat</p><ul class="nl"><li>Äänieristävä kotelo ilmanvaihtokoneelle</li><li>Laatikot ja hylly pesukoneen päälle, kiskot asennettuina ja laatikot lisättävissä myöhemmin</li><li>Kaappi wc-istuimen päälle, jonka alle jää rako</li><li>Koukut tai pidikkeet pyyhkeille ja urheiluvaatteille</li><li>Lisää tasopintaa, jotta pesualtaan ympärillä on vähemmän tavaraa</li><li>Vaihtaa nykyiset kaapin nupit ja mahdollisuuksien mukaan paneelit</li></ul><div class="gal docs"><button class="gi" style="background-image:var(--d4)" aria-label="Avaa kuva: Suihkuhuone: Inspiraatio ja materiaalit"></button><button class="gi" style="background-image:var(--d5)" aria-label="Avaa kuva: Suihkuhuone: Mitoitettu piirustus: pohja ja leikkaus A-A"></button><button class="gi" style="background-image:var(--d6)" aria-label="Avaa kuva: Suihkuhuone: Mitoitettu piirustus: leikkaukset B-B ja C-C sekä akustinen paneeli"></button></div></div>
+    <p style="margin-top:3rem"><a href="#work">Takaisin kaikkiin projekteihin</a></p>
+  </div>
+</section>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Kuvien katselu"><button class="lbb lbx" aria-label="Sulje">×</button><button class="lbb lbp" aria-label="Edellinen kuva">‹</button><div id="lbimg" role="img"></div><button class="lbb lbn" aria-label="Seuraava kuva">›</button><span id="lbc"></span></div>
+</main>
+
+<footer><span>Siminal Studio</span><span>Helsinki / Tallinn</span><a href="mailto:siminalstudio@gmail.com">siminalstudio@gmail.com</a></footer>
+<p class="credits">© Siminal Studio, Elde Siilbek. Kaikki tämän sivuston kuvat ja piirustukset on tekijänoikeuden suojaamia, eikä niitä saa kopioida tai käyttää uudelleen ilman lupaa.</p>
+<p class="credits">Tunnelmakuvat Unsplashista: Keithen Schwahn, Fabian Bachli, Musab Al Rawahi.</p>
+
+<script>
+(function(){
+  var views=["home","work","services","about","contact","forest-house","seaside-flat"];
+  function route(){
+    var h=(location.hash||"#home").slice(1);
+    if(views.indexOf(h)<0)h="home";
+    views.forEach(function(v){document.getElementById("v-"+v).classList.toggle("on",v===h)});
+    document.body.setAttribute("data-view",h);
+    document.querySelectorAll("nav a").forEach(function(a){
+      if(a.dataset.nav===(h==="forest-house"||h==="seaside-flat"?"work":h))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",route);route();
+  var f={kind:"all",type:"all"};
+  document.querySelectorAll(".filters button").forEach(function(b){
+    b.addEventListener("click",function(){
+      f[b.dataset.g]=b.dataset.v;
+      document.querySelectorAll('.filters button[data-g="'+b.dataset.g+'"]').forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+      var shown=0;
+      document.querySelectorAll("#projects .card").forEach(function(c){
+        var ok=(f.kind==="all"||c.dataset.kind===f.kind)&&(f.type==="all"||c.dataset.type===f.type);
+        c.hidden=!ok;if(ok)shown++;
+      });
+      document.getElementById("none").hidden=shown>0;
+    });
+  });
+})();
+</script>
+<script>(function(){var S='img,figure,.gi,#lbimg,#lb,.portrait';document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest(S))e.preventDefault()});document.addEventListener('dragstart',function(e){if(e.target.closest&&e.target.closest(S))e.preventDefault()})})()</script>
+<script>window.SM_DICT={"Sending…":["Saadan…","Lähetetään…"],"Thank you. Your message has been sent, and I will reply by email.":["Aitäh! Sinu sõnum on saadetud ja ma vastan e-posti teel.","Kiitos! Viestisi on lähetetty, ja vastaan sähköpostitse."],"send_fail":["Sõnumit ei õnnestunud saata. Palun kirjuta mulle aadressil <a href=\"mailto:siminalstudio@gmail.com\">siminalstudio@gmail.com</a>.","Viestiä ei voitu lähettää. Kirjoita minulle osoitteeseen <a href=\"mailto:siminalstudio@gmail.com\">siminalstudio@gmail.com</a>."]};window.SM_LANG="fi";window.T=function(k){var d=window.SM_DICT[k],l=window.SM_LANG,i=l==="et"?0:l==="fi"?1:-1;return i>=0&&d?d[i]:(k==="send_fail"?"The message could not be sent. Please email me at <a href=\"mailto:siminalstudio@gmail.com\">siminalstudio@gmail.com</a>.":k)};</script>
+<script>
+(function(){
+  var lb=document.getElementById("lb"),im=document.getElementById("lbimg"),c=document.getElementById("lbc"),b=[],i=0,from=null;
+  function show(n){i=(n+b.length)%b.length;im.style.backgroundImage=getComputedStyle(b[i]).backgroundImage;im.setAttribute("aria-label",b[i].getAttribute("aria-label").replace(/^[^:]*:\s*/,""));c.textContent=(i+1)+" / "+b.length}
+  function open(list,n){b=list;from=document.activeElement;show(n);lb.hidden=false;lb.querySelector(".lbx").focus()}
+  function close(){lb.hidden=true;if(from)from.focus()}
+  [].slice.call(document.querySelectorAll(".gal")).forEach(function(g){var list=[].slice.call(g.querySelectorAll(".gi"));list.forEach(function(x,n){x.addEventListener("click",function(){open(list,n)})})});
+  var ex=[].slice.call(document.querySelectorAll(".ex"));ex.forEach(function(x,n){x.addEventListener("click",function(){open(ex,n)})});
+  lb.querySelector(".lbx").onclick=close;lb.querySelector(".lbp").onclick=function(){show(i-1)};lb.querySelector(".lbn").onclick=function(){show(i+1)};
+  lb.addEventListener("click",function(e){if(e.target===lb||e.target===im)close()});
+  document.addEventListener("keydown",function(e){if(lb.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")show(i-1);if(e.key==="ArrowRight")show(i+1)});
+  window.addEventListener("hashchange",function(){lb.hidden=true});
+})();
+</script>
+<script>
+(function(){
+  var form=document.getElementById("cform"),st=document.getElementById("cstatus"),btn=form.querySelector(".btn");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!form.reportValidity())return;
+    st.className="";st.textContent=T("Sending…");btn.disabled=true;
+    var o={};new FormData(form).forEach(function(v,k){o[k]=v});
+    fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(o)})
+    .then(function(r){return r.json()}).then(function(j){
+      if(!j.success)throw new Error("fail");
+      form.reset();st.textContent=T("Thank you. Your message has been sent, and I will reply by email.");st.className="ok";
+      st.scrollIntoView({behavior:"smooth",block:"center"});
+    }).catch(function(){st.className="";st.innerHTML=T("send_fail")}).then(function(){btn.disabled=false});
+  });
+})();
+</script>
+<script>(function(){var as=document.querySelectorAll(".lang a");function f(){as.forEach(function(a){a.href=a.getAttribute("href")+location.hash})}f();window.addEventListener("hashchange",f);as.forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("sm_lang",a.dataset.l)}catch(e){}})})})()</script>
+</body>
+</html>

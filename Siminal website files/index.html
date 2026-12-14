@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siminal Studio – Spatial design &amp; visualisation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141e35;--umber:#6a6f78;--taupe:#8c3a44;--mist:#d9d9d6;--olive:#5f6f80;--bg:#ecebe8;--fg:#141e35;--mute:#555b66;--line:#c6c7c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{position:relative;font-family:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;font-weight:300;font-size:1.0625rem;line-height:1.65;background:var(--bg);color:var(--fg)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--taupe);outline-offset:3px}
+header{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.4rem clamp(1.25rem,4vw,3.5rem)}
+body[data-view="home"] header,body[data-view="contact"] header{color:#eeeae4}
+.mark{font-weight:300;font-size:1.35rem;letter-spacing:.02em;text-decoration:none}
+nav{display:flex;gap:clamp(1rem,2.5vw,2.25rem)}
+nav a{text-decoration:none;font-size:.95rem;padding:.2rem 0;border-bottom:1px solid transparent}
+nav a[aria-current="page"]{border-bottom-color:currentColor}nav{margin-left:auto}.cbrief h3{font-size:1.4rem;font-weight:300;margin-bottom:1rem}.cbrief .nl li{color:#d7d1c8;border-color:#4a443d}.cbrief .btn{background:#ecebe8;color:#141e35}#cstatus.ok{border:1px solid currentColor;border-left-width:4px;padding:1rem 1.25rem;margin-top:1.25rem;font-size:1.05rem;max-width:34rem}#cstatus.ok:before{content:"\2713  ";font-weight:600}.btn:disabled{opacity:.6;cursor:wait}.step.solo p+p{margin-top:1rem}.lang{display:flex;gap:.7rem;margin-left:clamp(1.25rem,2.5vw,2.25rem)}.lang a{text-decoration:none;font-size:.8rem;letter-spacing:.06em;padding:.25rem 0;border-bottom:1px solid transparent}.lang a[aria-current="true"]{border-bottom-color:currentColor}@media (max-width:760px){.mark{order:1}.lang{order:2;margin-left:auto}nav{order:3;flex-basis:100%;margin-left:0;justify-content:space-between}}@media (max-width:360px){nav{flex-wrap:wrap;row-gap:.2rem;column-gap:.85rem;justify-content:flex-start}nav a{font-size:.85rem}}
+.view{display:none}
+.view.on{display:block}
+.wrap{padding:0 clamp(1.25rem,4vw,3.5rem)}
+h1,h2,h3{font-weight:200;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.5vw,3.4rem);margin-bottom:1.25rem}
+h3{font-size:1.5rem;font-weight:300}
+p{max-width:62ch}
+.pad{padding-top:7.5rem;padding-bottom:4.5rem}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;padding:8rem clamp(1.25rem,4vw,3.5rem) 4.5rem;color:#eeeae4;background:linear-gradient(180deg,rgba(14,12,10,.6),transparent 24%),linear-gradient(90deg,rgba(14,12,10,.7),rgba(14,12,10,.05) 62%),linear-gradient(0deg,rgba(14,12,10,.75),transparent 50%),var(--house) 62% 50%/cover #16140f}
+.hero h1{font-size:clamp(2.6rem,7.2vw,6.2rem);text-transform:uppercase;max-width:12ch;margin-bottom:1.5rem}
+.hero p{font-size:1.2rem;max-width:34ch;color:#d4cec5}
+.method{padding-top:5rem;padding-bottom:5rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:3rem}
+.method ol{list-style:none;padding:0;display:grid;gap:0}
+.method li{display:grid;grid-template-columns:2rem 1fr;gap:.5rem 1rem;border-top:1px solid var(--line);padding:1.1rem 0}
+.method li b{font-weight:300;color:var(--mute)}
+.method li span{display:block;color:var(--mute);font-size:.98rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:2.25rem 1.75rem}
+.ph{aspect-ratio:4/3;width:100%;display:flex;align-items:flex-end;padding:.9rem;font-size:.85rem;color:rgba(255,255,255,.7);background:linear-gradient(135deg,var(--a),var(--b))}
+.card h3{margin:.9rem 0 .15rem}
+.meta{color:var(--mute);font-size:.92rem}
+details{margin-top:.7rem;border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:.6rem 0;font-size:.95rem;color:var(--mute)}
+details dl{padding-bottom:.6rem;font-size:.95rem}
+details dt{margin-top:.5rem}
+details dd{color:var(--mute)}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-bottom:2.25rem}
+.filters div{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem}
+.filters button{font:inherit;font-size:.95rem;background:none;border:0;border-bottom:1px solid transparent;color:var(--mute);padding:.2rem 0;cursor:pointer}
+.filters button[aria-pressed="true"]{color:var(--fg);border-bottom-color:currentColor}
+.band{background:var(--olive);color:#f1eee8;padding:5rem clamp(1.25rem,4vw,3.5rem);display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.band h2{margin-bottom:.5rem}
+.btn{display:inline-block;background:var(--taupe);color:#f6f3ee;padding:1.1rem 2rem;border-radius:6px;text-decoration:none;font-weight:400;font-size:.98rem}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1rem 3rem;border-top:1px solid var(--line);padding:2rem 0}
+.svc ul{padding-left:1.1rem;color:var(--mute);margin-top:.6rem}
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:3.5rem;align-items:start}
+.about p+p{margin-top:1rem}
+.about .ph{aspect-ratio:4/5}
+.contact{min-height:100vh;background:linear-gradient(160deg,#23201c,#121110);color:#eeeae4;padding:9rem clamp(1.25rem,4vw,3.5rem) 4rem}
+.contact h2{font-size:clamp(2.4rem,6vw,4.8rem)}
+.contact a.mail{font-size:clamp(1.3rem,3vw,2rem);font-weight:200;text-underline-offset:.3em}
+footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:2.5rem clamp(1.25rem,4vw,3.5rem);border-top:1px solid var(--line);font-size:.92rem;color:var(--mute)}
+@media (max-width:760px){.method,.svc,.about{grid-template-columns:1fr}.hero{min-height:85vh}}
+:root{--house:url("/img/86ddb94391.jpg")}.img-house{background:var(--house) center/cover}.portrait{aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:radial-gradient(70% 60% at 50% 30%,#cfc5b8,#9a8d7f)}.portrait img{height:92%;width:auto;max-width:100%}
+:root{--forest:url("/img/80da34e793.jpg");--r1:url("/img/0719dc80a1.jpg");--r3:url("/img/c8634b1f7d.jpg");--r8:url("/img/cd215daa02.jpg");--r9:url("/img/3dfbe9bfef.jpg");--r11:url("/img/1abf112542.jpg");--r13:url("/img/169667707c.jpg");}.img-forest{background:var(--forest) center/cover}.phero{min-height:90vh;display:flex;flex-direction:column;justify-content:flex-end;padding:8rem clamp(1.25rem,4vw,3.5rem) 4rem;color:#eeeae4;background:linear-gradient(180deg,rgba(14,12,10,.6),transparent 25%),linear-gradient(0deg,rgba(14,12,10,.8),transparent 55%),var(--forest) center/cover #16140f}.phero h1{font-size:clamp(2.6rem,7vw,5.5rem);margin-bottom:1rem}.phero p{max-width:46ch;font-size:1.15rem;color:#d4cec5}.facts{display:grid;grid-template-columns:6rem 1fr;gap:.6rem 1.5rem;font-size:.98rem;align-content:start}.facts dt{color:var(--mute)}.proj{padding-top:4.5rem;padding-bottom:4rem}.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:3rem;margin-bottom:4.5rem}.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.5rem 3rem;border-top:1px solid var(--line);padding:2.5rem 0;align-items:start}.step.solo{grid-template-columns:1fr}.step h3{margin-bottom:.6rem}.step figure img{width:100%;height:auto;display:block;background:#fff}.step figure.tall img{max-width:26rem}figcaption{font-size:.88rem;color:var(--mute);margin-top:.5rem}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr));gap:1rem}.gal div{aspect-ratio:16/10;background-size:cover;background-position:center}body[data-view="forest-house"] header{color:#eeeae4}@media (max-width:760px){.two,.step{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}.gi{display:block;width:100%;border:0;padding:0;aspect-ratio:3/2;background-size:cover;background-position:center;cursor:zoom-in}.gi.wide{grid-column:1/-1;aspect-ratio:21/9}.step.solo p{max-width:70ch}.req{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:0 2rem;margin-top:1.75rem}.req dt,.req dd{border-top:1px solid var(--line);padding:1rem 0}.req dt{font-weight:400}.req dd{color:var(--mute);max-width:68ch}.step figure.tall img{max-width:22rem}#lb{position:fixed;inset:0;z-index:50;background:rgba(10,9,8,.95)}#lb[hidden]{display:none}#lbimg{position:absolute;inset:4rem;background-size:contain;background-repeat:no-repeat;background-position:center}.lbb{position:absolute;background:none;border:0;color:#eeeae4;font-size:2.6rem;line-height:1;padding:1rem;cursor:pointer;z-index:2}.lbx{top:max(.5rem,env(safe-area-inset-top,0px));right:.75rem}.lbp{left:.5rem;top:50%;transform:translateY(-50%)}.lbn{right:.5rem;top:50%;transform:translateY(-50%)}#lbc{position:absolute;bottom:max(1rem,env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-size:.9rem;color:#b9b2a8}.portrait{background:none}.portrait img{height:100%;width:100%;object-fit:cover}@media (max-width:760px){.gal{grid-template-columns:repeat(2,1fr)}.gi.wide{aspect-ratio:3/2}.req{grid-template-columns:1fr}.req dt{border-bottom:0;padding-bottom:0}.req dd{border-top:0;padding-top:.3rem}#lbimg{inset:3.5rem .25rem}}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4rem;align-items:start}.contact p{max-width:46ch}#cform label{display:block;font-size:.95rem;color:#b9b2a8;margin:1.4rem 0 .35rem}#cform input[type=text],#cform input[type=email],#cform textarea{width:100%;font:inherit;color:#eeeae4;background:rgba(255,255,255,.06);border:0;border-bottom:1px solid #7a7066;border-radius:0;padding:.8rem .9rem}#cform textarea{resize:vertical;min-height:9rem}#cform .hp{position:absolute;left:-9999px}.frow{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1.4rem}#cform label.clip{display:inline-flex;align-items:center;gap:.5rem;margin:0;color:#eeeae4;cursor:pointer;padding:.5rem 0;border-bottom:1px solid transparent}#cform label.clip:hover{border-bottom-color:currentColor}#cform .btn{border:0;font:inherit;font-weight:400;cursor:pointer}.flist{list-style:none;padding:0;margin:1rem 0 .6rem;font-size:.92rem;color:#d4cec5}.flist li{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px solid #3a3733}.flist button{background:none;border:0;color:#b9b2a8;font:inherit;cursor:pointer;text-decoration:underline}#cstatus{margin-top:1rem;min-height:1.5rem}#cstatus a{color:inherit}@media (max-width:860px){.cgrid{grid-template-columns:1fr;gap:3rem}}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#v-about h2{font-size:clamp(1.7rem,3.4vw,2.8rem);margin-bottom:1.25rem}
+#v-about h3{font-weight:300}
+.ab-hero{padding-top:clamp(8rem,16vw,12rem);padding-bottom:clamp(4rem,8vw,7rem)}
+.ab-hero h1{font-size:clamp(2rem,4.8vw,4.3rem);line-height:1.08;letter-spacing:-.02em;max-width:22ch}
+.ab-hero h1 span{display:block}
+.ab-hero h1 .l2{margin-top:.25em;margin-left:clamp(0rem,9vw,8rem)}
+.ab-hero .intro{margin:clamp(2.5rem,5vw,4rem) 0 0 auto;max-width:34rem;font-size:1.18rem;line-height:1.7}
+.ab-beyond{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding-top:3rem;padding-bottom:clamp(5rem,9vw,8rem)}
+.ab-txt .lead{font-size:1.3rem;line-height:1.55;margin-bottom:1.25rem}
+.ab-incl{background:var(--olive);color:#f4f1ea;padding:clamp(4rem,8vw,7rem) clamp(1.25rem,4vw,3.5rem)}
+.ab-incl-in{max-width:76rem;margin:0 auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(2rem,6vw,5rem);align-items:stretch}
+.ab-incl h2{font-size:clamp(1.9rem,4vw,3.3rem);max-width:18ch;margin-bottom:2rem}
+.ab-incl p+p{margin-top:1rem}
+.ab-incl p.welcome{font-size:1.3rem;line-height:1.55;margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(244,241,234,.45)}
+.ab-where{padding-top:clamp(5rem,9vw,8rem);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(2rem,6vw,5rem)}
+.ab-head p{color:var(--mute)}
+.ab-list>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem 2rem;border-top:1px solid var(--line);padding:1.5rem 0}
+.ab-list>div:last-child{border-bottom:1px solid var(--line)}
+.ab-list dt{font-size:clamp(1.4rem,2.4vw,2rem);font-weight:200;line-height:1.15}
+.ab-list dd{color:var(--mute);max-width:44ch}
+.ab-how{padding-top:clamp(5rem,9vw,8rem)}
+.ab-how h2{margin-bottom:2.5rem}
+.ab-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.5rem 2rem}
+.ab-steps li{border-top:1px solid var(--fg);padding-top:1rem}
+.ab-steps .n{display:block;color:var(--mute);font-size:.95rem;margin-bottom:2.5rem}
+.ab-steps h3{font-size:1.7rem;margin-bottom:.75rem}
+.ab-steps p{font-size:.98rem;color:var(--mute)}
+.ab-me{padding-top:clamp(5rem,9vw,8rem);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.ab-me .role{color:var(--mute);margin-bottom:1.5rem}
+.ab-me p+p{margin-top:1rem}
+.ab-me .portrait{aspect-ratio:4/5;display:block}
+.ab-cv{padding-top:clamp(4rem,7vw,6rem);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem;font-size:.95rem}
+.ab-cv h3{font-size:1.05rem;font-weight:400;margin-bottom:1rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+.ab-cv p{margin-bottom:1rem;color:var(--mute)}
+.ab-cv b{font-weight:400;color:var(--fg)}
+.ab-cv p span{display:block;margin-top:.25rem}
+.ab-cv ul{list-style:none;padding:0;color:var(--mute)}
+.ab-cv li{margin-bottom:.4rem}
+.ab-close{background:var(--olive);color:#f4f1ea;margin-top:clamp(5rem,9vw,8rem);padding:clamp(4.5rem,9vw,8rem) 0}
+.ab-close p{font-size:clamp(1.7rem,3.8vw,3.2rem);font-weight:200;line-height:1.2;max-width:24ch;margin-bottom:2.5rem}
+@media (max-width:980px){.ab-steps{grid-template-columns:1fr 1fr}.ab-cv{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.ab-beyond,.ab-where,.ab-prin,.ab-me,.ab-incl-in{grid-template-columns:1fr}.ab-fig{aspect-ratio:4/3}.ab-door{min-height:16rem}.ab-me .portrait{max-width:22rem}.ab-hero .intro{margin-left:0}.ab-hero h1 .l2{margin-left:0}}
+@media (max-width:640px){.ab-steps,.ab-cv,.ab-pgrid,.ab-list>div{grid-template-columns:1fr}.ab-pgrid>div:nth-child(even){transform:none}.ab-success .s1,.ab-success .s2{margin-left:0}}
+.ab-areas{padding-top:clamp(5rem,9vw,8rem)}.ab-areas .ab-list dd{max-width:40ch}.ab-me.r{grid-template-columns:minmax(0,1fr) minmax(9rem,16rem);gap:clamp(1.5rem,5vw,5rem);align-items:center}.ab-me.r .portrait{max-width:16rem;justify-self:end;width:100%}@media (max-width:560px){.ab-me.r{grid-template-columns:minmax(0,1fr) 7.5rem;gap:1rem}.ab-me.r .portrait{max-width:7.5rem}}
+.ab-beyond{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:start}.ab-beyond h2{margin-bottom:0}.ab-incl-in{grid-template-columns:1fr}.ab-incl-in>div>p{max-width:40rem;margin-left:clamp(0rem,14vw,12rem)}@media (max-width:860px){.ab-beyond{grid-template-columns:1fr}.ab-beyond h2{margin-bottom:1rem}.ab-incl-in>div>p{margin-left:0}}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:760px){.grid3{grid-template-columns:1fr}}
+:root{--s1:url("/img/95d0d6db91.jpg");--s2:url("/img/1f618ed149.jpg");--s3:url("/img/ce21b24910.jpg");--s4:url("/img/0c642f51ea.jpg");--s5:url("/img/2c1b48e753.jpg");--s6:url("/img/df69c43b99.jpg");--s7:url("/img/a40e195668.jpg");--s8:url("/img/4453c8ece3.jpg");--s9:url("/img/d7a8bece40.jpg");--s10:url("/img/4921bf823a.jpg");--s11:url("/img/d7764fac7e.jpg");--s12:url("/img/08d418d8f9.jpg")}.img-seaside{background:var(--s1) center/cover}.phero.sea{background:linear-gradient(180deg,rgba(14,12,10,.6),transparent 25%),linear-gradient(0deg,rgba(14,12,10,.8),transparent 55%),var(--s1) center/cover #16140f}body[data-view="seaside-flat"] header{color:#eeeae4}
+.btn-line{display:inline-block;text-align:center;text-transform:uppercase;letter-spacing:.05em;font-size:.92rem;font-weight:400;text-decoration:none;color:var(--fg);padding:1.1rem 2.4rem 1rem;border-bottom:2px solid currentColor}.btn-line::after{content:"\2192";display:inline-block;margin-left:.5rem;transition:transform .2s}.btn-line:hover::after{transform:translateX(4px)}@media (prefers-reduced-motion:reduce){.btn-line::after{transition:none}}
+:root{color-scheme:light}.sec{padding:clamp(4rem,8vw,6.5rem) 0}.sec .method{padding-top:0;padding-bottom:0}.s-projects{background:#e4e5e3}.s-services{background:#5f6f80;color:#f6f3ee;--fg:#f6f3ee;--mute:#f2efe9;--line:rgba(246,243,238,.4);padding:clamp(3rem,6vw,4.75rem) 0}.s-about{background:#dfe0de}
+.hero{position:relative;isolation:isolate;background:#16140f}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--house) 62% 50%/cover;filter:url(#lift) contrast(1.1) saturate(1.22)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,12,10,.38),transparent 18%),radial-gradient(ellipse 60% 40% at 50% 48%,rgba(14,12,10,.24),rgba(14,12,10,.07) 65%,transparent 100%)}
+.hero p{color:#f6f3ee}
+.svc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.svc-head h2{margin:0}
+.svc4{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
+.svc4 li{border-top:1px solid var(--line);padding-top:1rem}
+.svc4 b{display:block;font-weight:300;margin-bottom:1.25rem}
+.svc4 h3{font-size:1.35rem;margin-bottom:.5rem}
+.svc4 p{font-size:.98rem;color:var(--mute)}
+@media (max-width:980px){.svc4{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.svc4{grid-template-columns:1fr;gap:1.5rem}}
+.hero{min-height:100vh;min-height:100svh;justify-content:center;align-items:center;text-align:center;padding:6rem clamp(1.25rem,4vw,3.5rem)}
+.hero h1{font-size:max(min(5.04rem,6.16vw),min(9.4vw,2.65rem));margin-bottom:1.1rem;max-width:none;white-space:nowrap;text-shadow:0 2px 28px rgba(0,0,0,.35)}
+.hero h1 span{display:block}
+.hero p{font-size:1.2rem;max-width:34ch;text-shadow:0 1px 16px rgba(0,0,0,.4)}
+@media (max-width:480px){nav{gap:.85rem}nav a{font-size:.88rem}}
+.hero{overflow:hidden}.hero::before{top:-11.5%;background-position:46% 50%}
+@media (max-aspect-ratio:1/1){.hero::before{top:-31%}}
+:root{--p-chairs:url("/img/002e203e37.jpg");--p-teal:url("/img/b2d04edfb0.jpg");--p-stairs:url("/img/c5b0fcf716.jpg");--p-arch:url("/img/ce28f363d9.jpg")}
+.s-about .method{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(2rem,6vw,5rem);align-items:center}
+.about-img{aspect-ratio:4/5;max-width:22rem;width:100%;background:var(--p-chairs) 50% 40%/cover}
+.about-txt h2{margin-bottom:1.5rem}
+.band-img{background:linear-gradient(rgba(24,36,48,.62),rgba(24,36,48,.62)),var(--p-teal) 50% 55%/cover}
+.svc-strip{height:clamp(11rem,26vw,19rem);margin:0 0 3rem;background:var(--p-stairs) 50% 62%/cover}
+.ab-name{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(2rem,6vw,5rem);align-items:center;padding-top:clamp(5rem,9vw,8rem)}
+.ab-name .pic{aspect-ratio:4/5;max-width:22rem;width:100%;background:var(--p-arch) 50% 50%/cover}
+.ab-name h2{margin-bottom:1.5rem}.ab-name p+p{margin-top:1rem}
+.credits{padding:0 clamp(1.25rem,4vw,3.5rem) 2rem;font-size:.8rem;color:var(--mute);max-width:none}
+@media (max-width:860px){.s-about .method,.ab-name{grid-template-columns:1fr}.about-img,.ab-name .pic{max-width:18rem;aspect-ratio:4/3}}
+body[data-view="services"] header{color:#f6f3ee}
+.s-hero{min-height:clamp(24rem,62vh,36rem);display:flex;align-items:flex-end;padding:8rem 0 clamp(2.5rem,5vw,4rem);color:#f6f3ee;background:linear-gradient(180deg,rgba(18,26,38,.55),rgba(18,26,38,.5) 45%,rgba(18,26,38,.62)),var(--p-stairs) 50% 58%/cover;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.s-hero h1{font-weight:300;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.05;margin-bottom:1rem}
+.s-hero p{font-size:1.15rem;max-width:40ch}
+.svc-list{padding-top:clamp(3rem,6vw,5rem)}
+.hero::after{background:linear-gradient(180deg,rgba(14,12,10,.7),rgba(14,12,10,.38) 12%,transparent 30%),radial-gradient(ellipse 60% 40% at 50% 48%,rgba(14,12,10,.24),rgba(14,12,10,.07) 65%,transparent 100%)}
+.s-projects{padding:clamp(3rem,6vw,5rem) 0}.s-projects .wrap{padding:0 clamp(.75rem,1.6vw,1.5rem)}.s-projects h2{margin-bottom:1.5rem}.s-projects .grid3{gap:1.25rem .75rem}.s-projects .ph{aspect-ratio:1/1}
+.s-about{padding:0}.about-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch}
+.about-photo{position:relative;aspect-ratio:900/1205;background:linear-gradient(180deg,rgba(14,12,10,.62),rgba(14,12,10,0) 38%),var(--p-chairs) center/cover;color:#f6f3ee}
+.about-photo h2{position:absolute;top:0;left:0;right:0;padding:clamp(1.5rem,3.5vw,3rem) clamp(1.25rem,3vw,2.5rem);max-width:15ch;margin:0;text-shadow:0 1px 18px rgba(0,0,0,.4)}
+.about-split .about-txt{align-self:center;padding:clamp(2rem,5vw,5rem);max-width:38rem}
+@media (max-width:860px){.about-split{grid-template-columns:1fr}.about-photo{aspect-ratio:3/4;max-height:80vh}.about-split .about-txt{padding:2.5rem clamp(1.25rem,4vw,3.5rem)}}
+.s-about{padding:clamp(3.5rem,7vw,6rem) 0}
+.about-simple{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:clamp(2rem,7vw,7rem);align-items:center}
+.about-simple .about-txt{max-width:36rem}.about-simple h2{margin-bottom:1.5rem}
+.about-pic{aspect-ratio:900/1205;width:100%;background:var(--p-chairs) center/cover;filter:saturate(.8)}
+@media (max-width:760px){.about-simple{grid-template-columns:1fr}.about-pic{max-width:18rem}}
+.svc4{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1.5rem}
+@media (max-width:700px){.svc4{grid-template-columns:1fr 1fr!important}}
+@media (max-width:420px){.svc4{grid-template-columns:1fr!important}}
+.s-projects .wrap{padding:0 clamp(1.25rem,4vw,3.5rem)}.s-projects{background:#e9e9e6}.s-about{background:#dcdddb}
+:root{--p-lamp:url("/img/d7e954dbf3.jpg");--p-wall:url("/img/696cc48b58.png")}
+.s-projects,.s-about,.s-services,.band{background:var(--bg)}
+.s-services{color:var(--fg);--fg:#141e35;--mute:#555b66;--line:#c6c7c6}
+.s-services,.band{border-top:1px solid var(--line)}
+.band{color:var(--fg)}.band p{color:var(--mute)}
+.s-about{padding:0;background:#09150b}
+.about-lamp{display:grid;grid-template-columns:58% 42%;align-items:stretch}
+.al-photo{aspect-ratio:1600/1060;background:var(--p-lamp) center/cover}
+.al-wall{position:relative;display:flex;align-items:center;background:var(--p-wall) 0 0/100% 100%;color:#ecebe8;--fg:#ecebe8}
+
+.al-txt{position:relative;z-index:1;padding:clamp(1.5rem,4vw,4rem);max-width:30rem}
+.al-txt h2{margin-bottom:1.25rem;color:#ecebe8}.al-txt p{color:#ecebe8}
+@media (max-width:760px){.about-lamp{grid-template-columns:1fr}.al-wall{padding:1rem 0}.al-txt{padding:2rem clamp(1.25rem,4vw,3.5rem)}}
+.ab-incl,.ab-close{background:var(--bg);color:var(--fg)}.ab-incl{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.ab-close{border-top:1px solid var(--line)}
+.credits{font-size:.8rem}
+.s-about{position:relative}.s-about::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>");opacity:.14;mix-blend-mode:overlay}
+.btn{background:#141e35;color:#f6f3ee;padding:.75rem 1.5rem;font-size:.85rem;border-radius:5px;white-space:nowrap}
+#cform .btn{background:#ecebe8;color:#141e35}
+:root{--taupe:#6a6f78}
+.btn-line{font-size:.78rem;padding:.7rem 1.4rem .6rem;white-space:nowrap;border-bottom-width:1.5px}
+.about-lamp{background:var(--p-wall) 0 0/100% 100%}
+.al-wall{background:none}
+.al-photo{-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent 100%);mask-image:linear-gradient(90deg,#000 62%,transparent 100%)}
+.al-txt{margin-left:clamp(-10rem,-12vw,-1rem);padding-left:0;max-width:32rem;z-index:3}
+@media (max-width:760px){.al-photo{-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}.al-txt{margin-left:0;padding-left:clamp(1.25rem,4vw,3.5rem)}}
+#cform .btn{padding:.75rem 1.5rem;font-size:.85rem}
+.s-services{border-top:0}.s-projects{border-top:1px solid var(--line)}
+.s-projects .grid3{margin:0 calc(clamp(1.25rem,4vw,3.5rem) * -1 + .5rem);gap:1rem .5rem}.s-projects .card h3{font-size:1rem;font-weight:400;margin:.7rem 0 .1rem}.s-projects .meta{font-size:.82rem}@media (max-width:760px){.s-projects .grid3{margin:0}}
+:root{--ex1:url("/img/700777bfbb.jpg");--ex2:url("/img/987d835dae.jpg");--ex3:url("/img/29ad9dbbaa.jpg");--ex4:url("/img/c2ac90fd63.jpg")}
+.ex{aspect-ratio:1600/1131;width:100%;max-width:32rem;margin-top:1.5rem;background-size:cover;background-position:top center;border:1px solid var(--line)}.ex-cap{display:block;font-size:.85rem;color:var(--mute);margin-top:.5rem}
+.steps4{margin-bottom:1rem}.steps-lead{font-size:1.05rem;max-width:46ch;margin-bottom:1.5rem}
+.steps4 ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+.steps4 li{border-top:2px solid var(--fg);padding-top:.7rem;font-size:1rem}.steps4 li b{display:block;font-weight:300;color:var(--mute);font-size:.9rem;margin-bottom:.15rem}
+.sn{display:block;font-size:.9rem;font-weight:300;color:var(--mute);margin-bottom:.3rem}
+@media (max-width:640px){.steps4 ol{grid-template-columns:1fr 1fr}}
+</style>
+<style>:root{--mood:url(/img/e2bf40d991.jpg)}.moodb{grid-template-columns:1fr;margin-top:1.5rem;max-width:56rem}.moodb .gi{aspect-ratio:1180/846;border:1px solid var(--line)}</style>
+<style>:root{--d1:url(/img/529893c876.jpg);--d2:url(/img/bdfa666241.jpg);--d3:url(/img/09a084024d.jpg);--d4:url(/img/63a307dc63.jpg);--d5:url(/img/7d3fbae1ff.jpg);--d6:url(/img/2d2936b67d.jpg);--d7:url(/img/fdcd0834ba.jpg);--d8:url(/img/bbbd12bfe0.jpg);--d9:url(/img/de9b697622.jpg);--d10:url(/img/f384d26e04.jpg);--d11:url(/img/e1b37d3aad.jpg);--d12:url(/img/8544dc9c5c.jpg);--d13:url(/img/4ac3de564c.jpg);--d14:url(/img/8a85c46d6f.jpg);--d15:url(/img/4bdb8f63c4.jpg);--d16:url(/img/d7be5672ec.jpg);--d17:url(/img/9a1951974d.jpg);--d18:url(/img/702116da1a.jpg);}.docs .gi{aspect-ratio:1.41;background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#fff;border:1px solid var(--line)}.room{margin-top:3.5rem}.room h3{margin-bottom:.4rem}.nl{list-style:none;padding:0;margin:.6rem 0 1.5rem;max-width:72ch}.nl li{padding:.5rem 0;border-top:1px solid var(--line);color:var(--mute)}.nl li:last-child{border-bottom:1px solid var(--line)}img,.gi,#lbimg,.portrait{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}img{pointer-events:none}</style>
+<link rel="canonical" href="https://siminalstudio.com/">
+<link rel="alternate" hreflang="en" href="https://siminalstudio.com/">
+<link rel="alternate" hreflang="et" href="https://siminalstudio.com/et/">
+<link rel="alternate" hreflang="fi" href="https://siminalstudio.com/fi/">
+<link rel="alternate" hreflang="x-default" href="https://siminalstudio.com/">
+<script>(function(){try{var s=localStorage.getItem("sm_lang");if(!s){var ls=navigator.languages||[navigator.language||"en"];for(var j=0;j<ls.length;j++){var c=(ls[j]||"").slice(0,2).toLowerCase();if(c==="et"||c==="fi"||c==="en"){s=c;break}}}if(s==="et"||s==="fi")location.replace("/"+s+"/"+location.hash)}catch(e){}})()</script>
+</head>
+<body data-view="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="lift" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent=".68"/><feFuncG type="gamma" amplitude="1" exponent=".68"/><feFuncB type="gamma" amplitude="1" exponent=".68"/></feComponentTransfer></filter></svg>
+<header>
+  <a class="mark" href="#home">SIMINAL STUDIO</a>
+  <nav>
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#work" data-nav="work">Projects</a>
+    <a href="#services" data-nav="services">Services</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><a href="/" hreflang="en" lang="en" data-l="en" aria-current="true">EN</a><a href="/et/" hreflang="et" lang="et" data-l="et">ET</a><a href="/fi/" hreflang="fi" lang="fi" data-l="fi">FI</a></div>
+</header>
+
+<main>
+<section class="view on" id="v-home">
+  <div class="hero">
+    <h1><span>Spatial design &amp;</span> <span>visualisation</span></h1>
+    <p>Thoughtful spaces brought to life.</p>
+  </div>
+  <div class="sec s-services"><div class="wrap">
+    <div class="svc-head"><h2>Services</h2><a class="btn-line" href="#services">More about services</a></div>
+    <ol class="svc4">
+      <li><b>1</b><h3>User research</h3><p>A report on user needs, habits and requirements, with personas where necessary.</p></li>
+      <li><b>2</b><h3>Spatial design</h3><p>A concept with mood boards, material suggestions, layout, wayfinding and experience design.</p></li>
+      <li><b>3</b><h3>Technical drawings</h3><p>Measured plans for production and building: lighting, furniture, finishes and fittings.</p></li>
+      <li><b>4</b><h3>3D visualisation</h3><p>A 3D model and photorealistic images.</p></li>
+    </ol>
+  </div></div>
+  <div class="sec s-projects"><div class="wrap">
+    <h2>Selected projects</h2>
+    <div class="grid grid3">
+      <a class="card" href="#seaside-flat" style="text-decoration:none"><div class="ph img-seaside" role="img" aria-label="Living room with a dark blue corner sofa and tall windows at dusk"></div><h3>Seaside flat in Tallinn</h3><div class="meta">Client work · Home</div></a>
+      <a class="card" href="#forest-house" style="text-decoration:none"><div class="ph img-forest" role="img" aria-label="Dining room with round table, spiral staircase and rattan pendant lamp"></div><h3>Forest house</h3><div class="meta">Concept · Home</div></a>
+    <a class="card" href="#work" style="text-decoration:none"><div class="ph" style="--a:#a0948a;--b:#d3b98f">Photo to come</div><h3>Design office</h3><div class="meta">Concept · Commercial</div></a>
+    </div>
+    <p style="margin:2.5rem 0 0;max-width:none;text-align:center"><a class="btn-line" href="#work">View all projects</a></p>
+  </div></div>
+  <div class="sec s-about"><div class="about-lamp">
+    <div class="al-photo" role="img" aria-label="A floor lamp glowing next to a window, with sunlight and shadows on the wall"></div>
+    <div class="al-wall">
+      <div class="al-txt">
+        <h2>Designing with humans in mind.</h2>
+        <p>I’m Elde, a spatial designer in Helsinki and Tallinn. I’m curious about how people really use their spaces, and I design from what I find out.</p>
+        <p style="margin-top:1.75rem"><a class="btn-line" href="#about">More about the studio</a></p>
+      </div>
+    </div>
+  </div></div>
+  <div class="band">
+    <div><h2>Need help designing a space?</h2><p>Tell me what it is for and who will use it.</p></div>
+    <a class="btn" href="mailto:siminalstudio@gmail.com">Get in touch</a>
+  </div>
+</section>
+
+<section class="view" id="v-work">
+  <div class="wrap pad">
+    <h2 style="margin-bottom:2.25rem">Projects</h2>
+    <div class="grid" id="projects">
+      <article class="card" data-kind="client" data-type="home"><a href="#seaside-flat" style="text-decoration:none"><div class="ph img-seaside" role="img" aria-label="Living room with a dark blue corner sofa and tall windows at dusk"></div><h3>Seaside flat in Tallinn</h3></a><div class="meta">Client work · Home</div><p class="meta" style="margin-top:.5rem"><a href="#seaside-flat">Open project</a></p></article>
+      <article class="card" data-kind="concept" data-type="home"><a href="#forest-house" style="text-decoration:none"><div class="ph img-forest" role="img" aria-label="Dining room with round table, spiral staircase and rattan pendant lamp"></div><h3>Forest house</h3></a><div class="meta">Concept · Home</div><p class="meta" style="margin-top:.5rem"><a href="#forest-house">Open project</a></p></article>
+      <article class="card" data-kind="concept" data-type="commercial"><div class="ph" style="--a:#6f655b;--b:#c7a77e">Photo to come</div><h3>Design office</h3><div class="meta">Concept · Commercial</div>
+        <details><summary>Research</summary><dl><dt>Who it’s for</dt><dd>To be written.</dd><dt>What they needed</dt><dd>To be written.</dd><dt>What it changed in the design</dt><dd>To be written.</dd></dl></details></article>
+      <article class="card" data-kind="concept" data-type="exhibition"><div class="ph" style="--a:#7d8a6f;--b:#b99a62">Photo to come</div><h3>Exhibition concept</h3><div class="meta">Concept · Exhibition</div>
+        <details><summary>Research</summary><dl><dt>Who it’s for</dt><dd>To be written.</dd><dt>What they needed</dt><dd>To be written.</dd><dt>What it changed in the design</dt><dd>To be written.</dd></dl></details></article>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-services">
+  <div class="s-hero" role="img" aria-label="Looking down a curved concrete staircase">
+    <div class="wrap"><h1>What I offer</h1>
+    <p>For homes, cafes, clinics and other public spaces, new-build flats, exhibitions and events.</p></div>
+  </div>
+  <div class="wrap pad svc-list">
+    <div class="svc"><h3>1. User research</h3><div><p>You get a report on the requirements and needs of the people who will use the space, with user personas where necessary. It is the foundation for every design decision that follows.</p><button class="gi ex" style="background-image:var(--ex1)" aria-label="Open photo: Example: from experience to spatial requirements"></button><span class="ex-cap">Example: from experience to spatial requirements. Click to enlarge.</span></div></div>
+    <div class="svc"><h3>2. Spatial design</h3><div><p>You get a design concept with mood boards, material suggestions, the layout, wayfinding and the experience of moving through the space. It builds on the research and also works as guidance for the rest of the project.</p><button class="gi ex" style="background-image:var(--ex2)" aria-label="Open photo: Example: spatial and material concept of a bedroom"></button><span class="ex-cap">Example: spatial and material concept of a bedroom. Click to enlarge.</span></div></div>
+    <div class="svc"><h3>3. Technical drawings</h3><div><p>Measured drawings prepared as a plan for the people who will produce and build it. They cover lighting, furniture drawings, floor plans where needed, and the choices of materials, furniture and fittings.</p><button class="gi ex" style="background-image:var(--ex3)" aria-label="Open photo: Example: technical drawings of a bathroom"></button><span class="ex-cap">Example: technical drawings of a bathroom. Click to enlarge.</span></div></div>
+    <div class="svc"><h3>4. Photorealistic 3D visualisation</h3><div><p>A 3D model built to the correct scale, with photorealistic images so you can picture the space before it exists. It is part of the design process and also available as a standalone service.</p><button class="gi ex" style="background-image:var(--ex4);aspect-ratio:1600/780" aria-label="Open photo: Example: from 3D model to render"></button><span class="ex-cap">Example: from 3D model to render. Click to enlarge.</span></div></div>
+    <p style="margin-top:3rem"><a class="btn-line" href="#contact">Get in touch</a></p>
+  </div>
+</section>
+
+<section class="view" id="v-about">
+  <div class="ab-hero wrap">
+    <h1><span>You don’t have to fit the space.</span><span class="l2">The space should be designed to work for you.</span></h1>
+    <p class="intro">Our spaces influence how we feel, think, behave, interact, and navigate everyday life. Before thinking about solutions, I want to understand who a space is for, how they use it, and what they actually need from it.</p>
+  </div>
+
+  <section class="ab-beyond wrap" aria-labelledby="ab-h2a">
+    <h2 id="ab-h2a">Design beyond appearances.</h2>
+    <div class="ab-txt">
+      <p class="lead">Spatial design is more than choosing furniture, materials, colours, or layouts. It’s about how a space feels, functions, and supports the people using it.</p>
+      <p>A space can look beautiful but still be uncomfortable, confusing, or difficult to use. I believe function and aesthetics should support one another, with design decisions based on research, real needs, and everyday experiences instead of trends or assumptions.</p>
+    </div>
+  </section>
+
+  <section class="ab-incl" aria-labelledby="ab-h2b">
+    <div class="ab-incl-in">
+      <div>
+        <h2 id="ab-h2b">Designing with people in mind.</h2>
+        <p>I don’t believe in designing for an imaginary average person. Our needs, sensitivities, abilities, and ways of experiencing spaces are different, yet these differences are often overlooked.</p>
+        <p>I’m especially interested in inclusive and accessible design, including neurodiversity, sensory sensitivities, disabilities, and needs that are not always easy to recognise or articulate. I want people to feel comfortable expressing what they need, without worrying that their preferences are unusual or unreasonable.</p>
+        <p class="welcome">No need is too unconventional for me.</p>
+      </div>
+      </div>
+  </section>
+
+  <section class="ab-areas wrap" aria-labelledby="ab-h2c">
+    <h2 id="ab-h2c" class="sr">Areas of design</h2>
+    <dl class="ab-list">
+      <div><dt>Residential</dt><dd>Homes and apartments shaped around the way people live, their routines, and their needs.</dd></div>
+      <div><dt>Workplaces</dt><dd>Offices that support wellbeing, focus, collaboration, and different ways of working.</dd></div>
+      <div><dt>Public spaces</dt><dd>Environments that are accessible, intuitive, and welcoming to their users.</dd></div>
+      <div><dt>Exhibitions &amp; events</dt><dd>Spaces shaped around movement, interaction, atmosphere, and visitor experience.</dd></div>
+    </dl>
+  </section>
+
+  <section class="ab-how wrap" aria-labelledby="ab-h2d">
+    <h2 id="ab-h2d">My approach.</h2>
+    <ol class="ab-steps">
+      <li><span class="n">01</span><h3>Understand</h3><p>Research people, needs and problems before defining solutions. Good design starts with understanding what is actually needed, rather than making assumptions.</p></li>
+      <li><span class="n">02</span><h3>Explore</h3><p>Turn ideas into considered, functional design solutions. Make room for different needs, perspectives and ways of using things, including those that are often overlooked.</p></li>
+      <li><span class="n">03</span><h3>Refine</h3><p>Test, adjust and develop the design as the project evolves. Design rarely gets everything right the first time, and it should be open to change.</p></li>
+      <li><span class="n">04</span><h3>Resolve</h3><p>Bring function, aesthetics and purpose together. Design should work well, feel right and serve a real purpose rather than follow trends.</p></li>
+    </ol>
+  </section>
+
+  <section class="ab-name wrap" aria-labelledby="ab-h2n">
+    <div class="pic" role="img" aria-label="A long arched corridor with light at the far end"></div>
+    <div>
+      <h2 id="ab-h2n">Why Siminal?</h2>
+      <p class="lead" data-i18n="siminal_lead">The name comes from <i>liminal</i>: the in-between spaces, like corridors, thresholds and empty halls, where you are neither here nor there yet.</p>
+      <p>I love them because they are a blank canvas. They only come to life once people arrive, and that is where I start: with the people.</p>
+    </div>
+  </section>
+
+  <section class="ab-me r wrap" aria-labelledby="ab-h2g">
+    <div>
+      <h2 id="ab-h2g">Elde Siilbek</h2>
+      <p class="role">Spatial Designer &amp; Founder of Siminal Studio</p>
+      <p>My background covers furniture and product design, interiors, spatial design, and collaborative design. I have worked and studied across different design disciplines, which all influence how I approach problems and conduct research, and shape my creativity, practical thinking, and interest in how people experience the world around them.</p>
+      <p>I deeply enjoy exploring problems, questioning assumptions, and discovering possibilities that might not be immediately obvious.</p>
+    </div>
+    <div class="portrait"><img src="/img/b8f2c7ff81.jpg" alt="Portrait of Elde Siilbek"></div>
+  </section>
+
+  <section class="ab-cv wrap" aria-labelledby="ab-h2h">
+    <h2 id="ab-h2h" class="sr">Education and expertise</h2>
+    <div>
+      <h3>Education</h3>
+      <p><b>MA — Collaborative and Industrial Design</b><br>Aalto University</p>
+      <p><b>BA — Furniture Design and Restoration</b><br>Pallas University of Applied Sciences</p>
+    </div>
+    <div>
+      <h3>Areas of expertise</h3>
+      <ul>
+        <li>Spatial &amp; Interior Design</li><li>Furniture &amp; Product Design</li><li>Human-Centred Design &amp; Research</li><li>Collaborative &amp; Service Design</li><li>Concept Development</li><li>Design Development &amp; Technical Drawings</li><li>3D Modelling &amp; Visualisation</li><li>User Experience &amp; Usability</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ab-close">
+    <div class="wrap">
+      <p>You don’t need to fit someone else’s idea of normal. Your needs are part of the design.</p>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </section>
+</section>
+<section class="view" id="v-contact">
+  <div class="contact">
+    <div class="cgrid">
+      <div>
+        <h2>Have a project in mind?</h2>
+        <p>I work on projects of different scales and tailor my services to your needs. Tell me a little about your idea and what you’re looking for, and we can discuss scope and pricing over email. Feel free to include a link to photos, sketches or other references that help bring your idea to life.</p>
+        <p style="margin-top:2rem"><a class="mail" href="mailto:siminalstudio@gmail.com">siminalstudio@gmail.com</a></p>
+        <p style="margin-top:.6rem;color:#b9b2a8">Helsinki / Tallinn</p>
+      </div>
+      <form id="cform" name="contact" novalidate>
+        <input type="hidden" name="access_key" value="c3801a2e-487b-4e9a-b00c-7bd5f8ad87b2">
+        <input type="hidden" name="subject" value="New message from siminalstudio.com">
+        <input type="hidden" name="from_name" value="Siminal Studio website">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+        <label for="c-name">Name</label>
+        <input id="c-name" name="name" type="text" autocomplete="name" required>
+        <label for="c-email">Email address</label>
+        <input id="c-email" name="email" type="email" autocomplete="email" required>
+        <label for="c-msg">Message</label>
+        <textarea id="c-msg" name="message" rows="6" required></textarea>
+        <label for="c-links">Link to photos or files (optional)</label>
+        <input id="c-links" name="links" type="text" autocomplete="off">
+        <p class="meta" style="color:#a39a8f">Photos and files are welcome as a Drive, Dropbox or WeTransfer link.</p>
+        <div class="frow"><span></span><button type="submit" class="btn">Send message</button></div>
+        <p id="cstatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="view" id="v-forest-house">
+  <div class="phero"><p class="meta" style="color:#c9c2b8;margin-bottom:.8rem">Concept · Home</p><h1>Forest house</h1><p>A home for a client who wants a life in greenery with a dog and a cat. The hallway, kitchen, dining room and living room are designed so far.</p></div>
+  <div class="wrap proj">
+    <div class="gal"><button class="gi wide" style="background-image:var(--house)" aria-label="Open photo: Living room at dusk with burgundy sofa, marble coffee table and paper pendant lamp"></button><button class="gi " style="background-image:var(--r1)" aria-label="Open photo: Living room with corner fireplace in green tile, lounge chair and marble coffee table"></button><button class="gi " style="background-image:var(--r3)" aria-label="Open photo: Living room with arched window onto the garden, burgundy sofa and marble coffee table"></button><button class="gi " style="background-image:var(--r8)" aria-label="Open photo: Glazed double doors from the dining room to the entrance hall"></button><button class="gi " style="background-image:var(--r9)" aria-label="Open photo: Kitchen with dark blue cabinets, marble worktop and green bar stools"></button><button class="gi " style="background-image:var(--r11)" aria-label="Open photo: Kitchen with tall dark cabinets, brass handles and a red runner rug"></button><button class="gi " style="background-image:var(--r13)" aria-label="Open photo: Dining table with four chairs, spiral staircase and the living room beyond"></button></div>
+    <div class="two" style="margin-top:5rem"><div><h2>About the project</h2><p>Forest house is a home for a client who works remotely, lives with a dog and a cat, and values calm, nature and privacy. They are renovating an old house and like a dark, cosy look.</p><p style="margin-top:1rem">The design had to resolve a few things: noisy neighbours, back pain from low surfaces, a dog and a cat who each need their own space, and a wish to clean as little as possible. So far the hallway, kitchen, dining room and living room are designed. The other rooms are still to come.</p></div>
+    <dl class="facts"><dt>Client</dt><dd>A remote worker with a dog and a cat</dd><dt>Scope</dt><dd>Hallway, kitchen, dining room, living room</dd><dt>Work</dt><dd>Research, requirements, zoning, floor plans, materials, visualisation</dd></dl></div>
+    <h2>How I worked</h2>
+    <div class="step solo"><div><h3>Research</h3><p>I started with a profile of the client, then listed the problems they face every day and the goals they want the home to meet.</p><p style="margin-top:1rem">The problems included loud neighbours, back pain, surfaces that were too low and narrow, animal hair, clutter, corner kitchens, food smells and washing the dog. The goals were a fireplace, durable surfaces, as little cleaning as possible, work kept separate from the rest of life, space for plants and herbs, time outdoors, and animals that are comfortable and active.</p></div></div>
+    <div class="step solo"><div><h3>Requirements</h3><p>This is the step that shapes everything after it. Through requirements engineering, I translated each problem and goal into something the design must do.</p><dl class="req"><dt>Quiet and separation</dt><dd>Loud neighbours, and the wish to keep work apart from the rest of life, became a fully separate home office, distance from the neighbours, and room to make noise.</dd><dt>Body and surfaces</dt><dd>Back pain and surfaces that were too low and narrow became surfaces higher and deeper than standard, no heavy lifting from ground level, and soft, predictable dimensions. A shower with nowhere to sit or lean became a shower with surface area for it.</dd><dt>Animals</dt><dd>A dog and a cat who need space from each other became a place for each indoors, higher spaces for the cat, a way to wash the dog, and a yard for everyone.</dd><dt>Easy cleaning</dt><dd>Animal hair, clutter and the goal of cleaning as little as possible became short-haired carpet, wood, tile with smooth grout, stone and ceramic surfaces, no gaps between fitted furniture where dust gathers, and little, closed storage in the living spaces.</dd><dt>Kitchen and dining</dt><dd>Corner kitchens, sharp corners and food smells became a straight, half-separate kitchen and a large dining table.</dd><dt>Warmth and atmosphere</dt><dd>Expensive heating and the wish for a cosy, breathable home became a fireplace that keeps the warmth, furniture that does not feel heavy, and a cosy, moody look. Growing plants and herbs became a greenhouse.</dd></dl></div></div>
+    <div class="step solo"><div><h3>Concept</h3><p>With the requirements set, I chose the materials and gathered inspiration into a moodboard for a cosy, moody look.</p><div class="gal moodb"><button class="gi" style="background-image:var(--mood)" aria-label="Open photo: Concept moodboard for the living room, entrance, stairs, kitchen and dining room"></button></div><span class="ex-cap">Concept moodboard. Click to enlarge.</span></div></div>
+    <div class="step"><div><h3>Zones</h3><p>Next I grouped the needs into zones: outdoor, living and rest, kitchen and food, work, entrance and hygiene. I then thought about how people and animals move between them.</p></div><figure><img src="/img/b5208848d4.webp" alt="Bubble diagram of zones: outdoor, living and rest, bedroom, kitchen and food, work, entrance, hygiene and WC" loading="lazy"></figure></div>
+    <div class="step"><div><h3>Floor plans</h3><p>The zones became floor plans and room divisions across two floors. The ground floor holds the entrance, WC, kitchen, dining and living areas, a conservatory and a terrace. The upper floor has the bedroom, bathroom, laundry, hobby room and a balcony.</p></div><figure class="tall"><img src="/img/a48e409113.webp" alt="Exploded axonometric of the house with labelled rooms on the ground and upper floors" loading="lazy"></figure></div>
+    <p style="margin-top:3rem"><a href="#work">Back to all projects</a></p>
+  </div>
+</section>
+<section class="view" id="v-seaside-flat">
+  <div class="phero sea"><p class="meta" style="color:#c9c2b8;margin-bottom:.8rem">Client work · Home</p><h1>Seaside flat in Tallinn</h1><p>A flat in Tallinn designed room by room: living room, bedroom, kitchen, hallway, bathroom and shower room.</p></div>
+  <div class="wrap proj">
+    <div class="gal"><button class="gi wide" style="background-image:var(--s1)" aria-label="Open photo: Living room with a dark blue corner sofa, ottoman and three tall windows at dusk"></button><button class="gi" style="background-image:var(--s2)" aria-label="Open photo: Bedroom with a rust-orange bed, curved headboard and wall lights"></button><button class="gi" style="background-image:var(--s3)" aria-label="Open photo: Bedroom with a tall built-in wardrobe in light oak beside the balcony door"></button><button class="gi" style="background-image:var(--s4)" aria-label="Open photo: The wardrobe open, showing lit hanging space and drawers"></button><button class="gi" style="background-image:var(--s5)" aria-label="Open photo: Kitchen with a marble-topped island, ribbed wooden base and two stools"></button><button class="gi" style="background-image:var(--s6)" aria-label="Open photo: Entrance hall with a mirrored sliding wardrobe and shoe shelves"></button><button class="gi" style="background-image:var(--s7)" aria-label="Open photo: Entrance hall with built-in storage and a green bench with coat hooks"></button><button class="gi" style="background-image:var(--s8)" aria-label="Open photo: Bathroom with green cabinets, a washing machine, a terrazzo wall and a lit oval mirror"></button><button class="gi" style="background-image:var(--s9)" aria-label="Open photo: Bathroom with a round backlit mirror, green vanity and glass shower screen"></button><button class="gi" style="background-image:var(--s10)" aria-label="Open photo: Bathroom with a green vanity, shower and wall-hung toilet"></button><button class="gi" style="background-image:var(--s11)" aria-label="Open photo: Bathroom with red cabinetry, a bathtub and a terrazzo floor"></button><button class="gi" style="background-image:var(--s12)" aria-label="Open photo: Bathroom with a tall red cabinet, oak shelves and a wall-hung toilet"></button></div>
+    <div class="two" style="margin-top:5rem"><div><h2>About the project</h2><p>This flat was designed as a whole, with every room planned in detail: a living room with a corner sofa, a bedroom with built-in storage, a kitchen with an island and open shelving, a hallway with built-in storage, a bathroom in red and a shower room in green.</p></div>
+    <dl class="facts"><dt>Type</dt><dd>Client work, home</dd><dt>Rooms</dt><dd>Living room, bedroom, kitchen, hallway, bathroom, shower room</dd><dt>Work</dt><dd>Interior and furniture design, visualisation</dd></dl></div>
+    <h2>How I worked</h2>
+    <div class="step solo"><div><p>This project took shape over about two years. A client approached me to help design her home, and the clients, a lovely young couple living in Tallinn, knew their wishes clearly. Being aware of their own habits and preferences helped the design process a great deal.</p><p>Our conversations and her inspiration boards showed a need for modern lines and a dance of calm and active colours. I approached every room as a new space with its own reasons to exist, while keeping a steady handwriting across the whole flat.</p><p>I listened closely and used requirements engineering, a practice I borrowed from software development, which gave clear guidelines for what the couple wanted to be able to do in their space. It makes a solid foundation for any project without restricting spatial design to rigid rules. Often I did not follow the solution the client asked for, but redirected to what was actually necessary and explained it thoroughly. The client found clarity and satisfaction in that.</p><p>A spatial and requirements concept was created and verified, then turned into a real 3D model with technical specifications, so the interior and furniture design was ready for manufacturing. Photorealistic images helped me convey the solution, so the client could see a detailed picture instead of relying on imagination alone.</p></div></div>
+    <h2 style="margin-top:5rem">Room by room</h2><p class="meta" style="max-width:62ch">For each room: what the clients needed, the mood boards and the drawings made for manufacturing. The drawings are in Estonian, as they were made for the client. Click an image to enlarge.</p><div class="room"><h3>Living room shelves</h3><p class="meta">What the clients needed</p><ul class="nl"><li>Cosy, cohesive and practical</li><li>A reading nook</li><li>Open shelves in front of the windows</li><li>Room for books, remote controls and other small objects</li><li>Hide the sockets</li><li>Shelves around the TV</li><li>Places to rest a coffee cup</li><li>Possibly wall coverings, and furniture that can be moved as the family’s needs change</li></ul><div class="gal docs"><button class="gi" style="background-image:var(--d16)" aria-label="Open photo: Living room shelves: Shelf layout in the room and materials"></button><button class="gi" style="background-image:var(--d17)" aria-label="Open photo: Living room shelves: Dimensioned drawing: plan and section C-C"></button><button class="gi" style="background-image:var(--d18)" aria-label="Open photo: Living room shelves: Dimensioned drawing: sections A-A and B-B"></button></div></div><div class="room"><h3>Bedroom</h3><p class="meta">What the clients needed</p><ul class="nl"><li>A rug covering the whole floor</li><li>Loose curtains that fall to the floor, not necessarily blackout</li><li>Roomy bedside tables</li><li>Fox-red and dark blue tones, and the beige tone on the headboard wall</li><li>A striking, soft hanging ceiling lamp with a remote dimmer</li><li>A wardrobe shared between two: more baskets on one side, more hanging space on the other, with dresses in mind</li><li>Bedding on the top shelves, ordinary hinged doors and lighting inside</li><li>Allow for the curtains and the ventilation unit, and let the wardrobe reach the ceiling</li></ul><div class="gal docs"><button class="gi" style="background-image:var(--d11)" aria-label="Open photo: Bedroom: Concept mood board"></button><button class="gi" style="background-image:var(--d12)" aria-label="Open photo: Bedroom: Materials mood board"></button><button class="gi" style="background-image:var(--d13)" aria-label="Open photo: Bedroom: Dimensioned drawing: headboard and bedside table"></button><button class="gi" style="background-image:var(--d14)" aria-label="Open photo: Bedroom: Wardrobe in 3D views"></button><button class="gi" style="background-image:var(--d15)" aria-label="Open photo: Bedroom: Dimensioned drawing: the wardrobe, closed and open"></button></div></div><div class="room"><h3>Entrance and hallway</h3><p class="meta">What the clients needed</p><ul class="nl"><li>A place to sit</li><li>Allow for wet shoes</li><li>Hooks for a few jackets</li><li>Lighting inside the cabinets</li><li>Access to the heating manifold</li><li>A mirror</li><li>Storage for shoes, outerwear, hats, scarves and gloves, backpacks, bags and sports gear, keys and wallet, bottles for recycling, a mop and ironing board, hiking gear, technical documents, cables and chargers, decorations, photo albums, shoe-care products and medicines</li></ul><div class="gal docs"><button class="gi" style="background-image:var(--d7)" aria-label="Open photo: Entrance and hallway: Concept mood board"></button><button class="gi" style="background-image:var(--d8)" aria-label="Open photo: Entrance and hallway: Materials mood board"></button><button class="gi" style="background-image:var(--d9)" aria-label="Open photo: Entrance and hallway: Dimensioned drawing: the mirrored side"></button><button class="gi" style="background-image:var(--d10)" aria-label="Open photo: Entrance and hallway: Dimensioned drawing: the seating side"></button></div></div><div class="room"><h3>Bathroom</h3><p class="meta">What the clients needed</p><ul class="nl"><li>Replace the mirror, ideally with LED light and anti-fog heating</li><li>A tall cabinet and a narrow shelf next to the door</li><li>Toilet paper kept in the narrow shelf</li><li>Access to the ceiling hatch and to the sockets</li><li>Hide the small clutter that collects</li><li>A lamp that fits under the cabinet, about 30 cm</li><li>Replace the cabinet knobs</li><li>Few things left on the floor</li></ul><div class="gal docs"><button class="gi" style="background-image:var(--d1)" aria-label="Open photo: Bathroom: Inspiration and materials"></button><button class="gi" style="background-image:var(--d2)" aria-label="Open photo: Bathroom: Dimensioned drawing: plan and section A-A"></button><button class="gi" style="background-image:var(--d3)" aria-label="Open photo: Bathroom: Dimensioned drawing: section B-B and materials"></button></div></div><div class="room"><h3>Shower room</h3><p class="meta">What the clients needed</p><ul class="nl"><li>A sound-dampening casing for the ventilation unit</li><li>Drawers and a shelf above the washing machine, with the rails fitted and the drawers added later</li><li>A cabinet above the toilet, with a gap beneath it</li><li>Hooks or holders for towels and sports clothes</li><li>More surface area, so there is less clutter around the sink</li><li>Replace the existing cabinet knobs and, if possible, the panels</li></ul><div class="gal docs"><button class="gi" style="background-image:var(--d4)" aria-label="Open photo: Shower room: Inspiration and materials"></button><button class="gi" style="background-image:var(--d5)" aria-label="Open photo: Shower room: Dimensioned drawing: plan and section A-A"></button><button class="gi" style="background-image:var(--d6)" aria-label="Open photo: Shower room: Dimensioned drawing: sections B-B and C-C, with the acoustic panel"></button></div></div>
+    <p style="margin-top:3rem"><a href="#work">Back to all projects</a></p>
+  </div>
+</section>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbb lbx" aria-label="Close">×</button><button class="lbb lbp" aria-label="Previous photo">‹</button><div id="lbimg" role="img"></div><button class="lbb lbn" aria-label="Next photo">›</button><span id="lbc"></span></div>
+</main>
+
+<footer><span>Siminal Studio</span><span>Helsinki / Tallinn</span><a href="mailto:siminalstudio@gmail.com">siminalstudio@gmail.com</a></footer>
+<p class="credits">© Siminal Studio, Elde Siilbek. All images and drawings on this site are protected by copyright and may not be copied or reused without permission.</p>
+<p class="credits">Atmosphere photos via Unsplash: Keithen Schwahn, Fabian Bachli, Musab Al Rawahi.</p>
+
+<script>
+(function(){
+  var views=["home","work","services","about","contact","forest-house","seaside-flat"];
+  function route(){
+    var h=(location.hash||"#home").slice(1);
+    if(views.indexOf(h)<0)h="home";
+    views.forEach(function(v){document.getElementById("v-"+v).classList.toggle("on",v===h)});
+    document.body.setAttribute("data-view",h);
+    document.querySelectorAll("nav a").forEach(function(a){
+      if(a.dataset.nav===(h==="forest-house"||h==="seaside-flat"?"work":h))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",route);route();
+  var f={kind:"all",type:"all"};
+  document.querySelectorAll(".filters button").forEach(function(b){
+    b.addEventListener("click",function(){
+      f[b.dataset.g]=b.dataset.v;
+      document.querySelectorAll('.filters button[data-g="'+b.dataset.g+'"]').forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+      var shown=0;
+      document.querySelectorAll("#projects .card").forEach(function(c){
+        var ok=(f.kind==="all"||c.dataset.kind===f.kind)&&(f.type==="all"||c.dataset.type===f.type);
+        c.hidden=!ok;if(ok)shown++;
+      });
+      document.getElementById("none").hidden=shown>0;
+    });
+  });
+})();
+</script>
+<script>(function(){var S='img,figure,.gi,#lbimg,#lb,.portrait';document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest(S))e.preventDefault()});document.addEventListener('dragstart',function(e){if(e.target.closest&&e.target.closest(S))e.preventDefault()})})()</script>
+<script>window.SM_DICT={"Sending…":["Saadan…","Lähetetään…"],"Thank you. Your message has been sent, and I will reply by email.":["Aitäh! Sinu sõnum on saadetud ja ma vastan e-posti teel.","Kiitos! Viestisi on lähetetty, ja vastaan sähköpostitse."],"send_fail":["Sõnumit ei õnnestunud saata. Palun kirjuta mulle aadressil <a href=\"mailto:siminalstudio@gmail.com\">siminalstudio@gmail.com</a>.","Viestiä ei voitu lähettää. Kirjoita minulle osoitteeseen <a href=\"mailto:siminalstudio@gmail.com\">siminalstudio@gmail.com</a>."]};window.SM_LANG="en";window.T=function(k){var d=window.SM_DICT[k],l=window.SM_LANG,i=l==="et"?0:l==="fi"?1:-1;return i>=0&&d?d[i]:(k==="send_fail"?"The message could not be sent. Please email me at <a href=\"mailto:siminalstudio@gmail.com\">siminalstudio@gmail.com</a>.":k)};</script>
+<script>
+(function(){
+  var lb=document.getElementById("lb"),im=document.getElementById("lbimg"),c=document.getElementById("lbc"),b=[],i=0,from=null;
+  function show(n){i=(n+b.length)%b.length;im.style.backgroundImage=getComputedStyle(b[i]).backgroundImage;im.setAttribute("aria-label",b[i].getAttribute("aria-label").replace(/^[^:]*:\s*/,""));c.textContent=(i+1)+" / "+b.length}
+  function open(list,n){b=list;from=document.activeElement;show(n);lb.hidden=false;lb.querySelector(".lbx").focus()}
+  function close(){lb.hidden=true;if(from)from.focus()}
+  [].slice.call(document.querySelectorAll(".gal")).forEach(function(g){var list=[].slice.call(g.querySelectorAll(".gi"));list.forEach(function(x,n){x.addEventListener("click",function(){open(list,n)})})});
+  var ex=[].slice.call(document.querySelectorAll(".ex"));ex.forEach(function(x,n){x.addEventListener("click",function(){open(ex,n)})});
+  lb.querySelector(".lbx").onclick=close;lb.querySelector(".lbp").onclick=function(){show(i-1)};lb.querySelector(".lbn").onclick=function(){show(i+1)};
+  lb.addEventListener("click",function(e){if(e.target===lb||e.target===im)close()});
+  document.addEventListener("keydown",function(e){if(lb.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")show(i-1);if(e.key==="ArrowRight")show(i+1)});
+  window.addEventListener("hashchange",function(){lb.hidden=true});
+})();
+</script>
+<script>
+(function(){
+  var form=document.getElementById("cform"),st=document.getElementById("cstatus"),btn=form.querySelector(".btn");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!form.reportValidity())return;
+    st.className="";st.textContent=T("Sending…");btn.disabled=true;
+    var o={};new FormData(form).forEach(function(v,k){o[k]=v});
+    fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(o)})
+    .then(function(r){return r.json()}).then(function(j){
+      if(!j.success)throw new Error("fail");
+      form.reset();st.textContent=T("Thank you. Your message has been sent, and I will reply by email.");st.className="ok";
+      st.scrollIntoView({behavior:"smooth",block:"center"});
+    }).catch(function(){st.className="";st.innerHTML=T("send_fail")}).then(function(){btn.disabled=false});
+  });
+})();
+</script>
+<script>(function(){var as=document.querySelectorAll(".lang a");function f(){as.forEach(function(a){a.href=a.getAttribute("href")+location.hash})}f();window.addEventListener("hashchange",f);as.forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("sm_lang",a.dataset.l)}catch(e){}})})})()</script>
+</body>
+</html>
